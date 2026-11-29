@@ -65,7 +65,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           <span className="animate-blink text-accent">_</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-5 whitespace-nowrap xl:flex">
           {dict.nav.map((item) => (
             <li key={item.href}>
               <a href={item.href} className="font-mono text-[13px] text-muted transition-colors hover:text-ink">
@@ -86,7 +86,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           </li>
         </ul>
 
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-4 xl:hidden">
           <LocaleSwitcher current={locale} />
           <button
             type="button"
@@ -102,7 +102,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
       </nav>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-line bg-bg/95 backdrop-blur-md md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-bg/95 backdrop-blur-md xl:hidden">
           <ul className="wrap flex flex-col gap-1 py-4">
             {dict.nav.map((item) => (
               <li key={item.href}>

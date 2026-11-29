@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/data';
+import { LOCALES } from '@/lib/i18n';
+import { CASE_DATES, caseUrl } from '@/lib/pages';
 
 // hreflang alternates for every locale variant of the home page. URLs match the
 // HTML hreflang set and each page's canonical (en/x-default are slash-free).
@@ -13,6 +15,9 @@ const languages = {
 // Real content-change date (SITE.updatedAt) — not build time — so lastmod only
 // moves when the content actually changes, not on every deploy.
 const lastModified = new Date(SITE.updatedAt);
+
+const caseLanguages: Record<string, string> = { 'x-default': caseUrl('en') };
+for (const l of LOCALES) caseLanguages[l] = caseUrl(l);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -37,6 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages },
     },
+    ...LOCALES.map((l) => ({
+      url: caseUrl(l),
+      lastModified: new Date(CASE_DATES.modified),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      alternates: { languages: caseLanguages },
+    })),
     // The CV PDF is indexable content — Google surfaces PDFs in name searches.
     {
       url: `${SITE.url}${SITE.cv}`,

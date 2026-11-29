@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE } from './data';
-import { getDict, localeUrl, type Locale } from './i18n';
+import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
+import { CASE, CASE_DATES, caseUrl } from './pages';
 
 // hreflang map rendered on every page — all variants point at each other and
 // x-default falls back to the English root. URLs are byte-identical to each
@@ -122,6 +123,44 @@ export function buildMetadata(locale: Locale): Metadata {
         { url: '/favicon.ico', sizes: '32x32' },
         { url: '/favicon.svg', type: 'image/svg+xml' },
       ],
+    },
+  };
+}
+
+// Metadata for the AI Coach case study. Starts from the locale defaults (icons,
+// robots, verification) and overrides everything page-specific: title,
+// description, canonical, hreflang set and Open Graph (type "article").
+export function buildCaseMetadata(locale: Locale): Metadata {
+  const base = buildMetadata(locale);
+  const copy = CASE[locale];
+  const url = caseUrl(locale);
+  const languages: Record<string, string> = { 'x-default': caseUrl('en') };
+  for (const l of LOCALES) languages[l] = caseUrl(l);
+  const image = { ...SHARE_IMAGE, alt: copy.metaTitle };
+
+  return {
+    ...base,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    keywords: undefined,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: 'article',
+      url,
+      siteName: SITE.name,
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      locale: getDict(locale).meta.ogLocale,
+      publishedTime: CASE_DATES.published,
+      modifiedTime: CASE_DATES.modified,
+      authors: [SITE.url],
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [image],
     },
   };
 }

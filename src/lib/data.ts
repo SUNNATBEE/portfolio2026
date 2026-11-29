@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
     description:
       'Open-source launcher for 47 AI coding CLIs (Claude Code, Gemini CLI, Codex and more): one command to pick, install and run any of them — built for Aidevix students.',
     tags: ['Bash', 'Zsh', 'fzf', 'Open source'],
-    href: 'https://github.com/SUNNATBEE/sunnatbeeCLI',
+    href: 'https://github.com/SunnatbekYusupovTech/sunnatbeeCLI',
     meta: 'Open source · MIT',
   },
   {
@@ -330,6 +330,7 @@ export const FAQ: { q: string; a: string }[] = [
 export const NAV = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
+  { label: 'Teaching', href: '#teaching' },
   { label: 'Experience', href: '#experience' },
   { label: 'Aidevix', href: '#aidevix' },
   { label: 'Highlights', href: '#highlights' },

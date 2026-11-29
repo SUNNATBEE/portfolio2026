@@ -3,6 +3,7 @@ import { FiCpu, FiZap, FiBookOpen, FiArrowUpRight, FiExternalLink } from 'react-
 import { RiRobot2Line } from 'react-icons/ri';
 import { SERVICES, SITE } from '@/lib/data';
 import { getDict, type Locale } from '@/lib/i18n';
+import { TEACHING } from '@/lib/pages';
 import SectionHeading from './SectionHeading';
 import Reveal from './Reveal';
 
@@ -18,6 +19,8 @@ const ICONS: Record<string, ComponentType<{ size?: number; 'aria-hidden'?: 'true
 // index with SERVICES (key/icon) in data.ts; the same list feeds Person.makesOffer.
 export default function Services({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
+  // Same label/href as the Teaching section's case link — one source of truth.
+  const caseLink = TEACHING[locale].audiences.find((a) => a.link)!.link!;
 
   return (
     <section id="services" className="scroll-mt-24 py-24">
@@ -61,6 +64,13 @@ export default function Services({ locale }: { locale: Locale }) {
               className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-6 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
             >
               {dict.services.cta} <FiArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            {/* Proof next to the offer: the worked case study on this site. */}
+            <a
+              href={caseLink.href}
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-6 py-3 font-medium text-ink transition-colors hover:border-accent/40"
+            >
+              {caseLink.label}
             </a>
           </div>
         </Reveal>

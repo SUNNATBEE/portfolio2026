@@ -165,6 +165,7 @@ const uz: Dict = {
   nav: [
     { label: 'Haqimda', href: '#about' },
     { label: 'Xizmatlar', href: '#services' },
+    { label: "Ta'lim", href: '#teaching' },
     { label: 'Tajriba', href: '#experience' },
     { label: 'Aidevix', href: '#aidevix' },
     { label: 'Yutuqlar', href: '#highlights' },
@@ -406,6 +407,7 @@ const ru: Dict = {
   nav: [
     { label: 'Обо мне', href: '#about' },
     { label: 'Услуги', href: '#services' },
+    { label: 'Обучение', href: '#teaching' },
     { label: 'Опыт', href: '#experience' },
     { label: 'Aidevix', href: '#aidevix' },
     { label: 'Достижения', href: '#highlights' },

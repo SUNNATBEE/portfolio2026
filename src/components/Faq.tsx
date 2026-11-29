@@ -10,7 +10,7 @@ export default function Faq({ locale }: { locale: Locale }) {
   return (
     <section id="faq" className="scroll-mt-24 py-24">
       <div className="wrap">
-        <SectionHeading index="08" eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
+        <SectionHeading index="09" eyebrow={dict.faq.eyebrow} title={dict.faq.title} />
 
         <div className="space-y-3">
           {dict.faq.items.map((item) => (

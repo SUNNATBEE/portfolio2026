@@ -1,5 +1,6 @@
 import { AIDEVIX, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
+import { CASE, CASE_DATES, CASE_SOURCES, caseUrl } from './pages';
 
 // Canonical Person entity for Google. This site is the authoritative "home" for
 // the Sunnatbek Yusupov entity — sameAs ties every profile (incl. aidevix.uz)
@@ -198,6 +199,44 @@ function profilePageSchema(locale: Locale) {
   };
 }
 
-export function buildSchemas(locale: Locale) {
-  return [personSchema, organizationSchema, websiteSchema, profilePageSchema(locale), faqPageSchema(locale)];
+// Entities that are true on every page of the site.
+export const siteSchemas = [personSchema, organizationSchema, websiteSchema];
+
+// Home page only: the profile page itself and its visible FAQ.
+export function homeSchemas(locale: Locale) {
+  return [profilePageSchema(locale), faqPageSchema(locale)];
+}
+
+// AI Coach case study: an article authored by the Person, plus breadcrumbs.
+export function caseStudySchemas(locale: Locale) {
+  const copy = CASE[locale];
+  const url = caseUrl(locale);
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      '@id': `${url}#article`,
+      headline: copy.title,
+      description: copy.metaDescription,
+      inLanguage: locale,
+      url,
+      mainEntityOfPage: url,
+      datePublished: CASE_DATES.published,
+      dateModified: CASE_DATES.modified,
+      author: { '@id': `${SITE.url}/#person` },
+      publisher: { '@id': `${SITE.url}/#person` },
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      image: `${SITE.url}/opengraph-image`,
+      about: { '@type': 'SoftwareApplication', name: 'Aidevix AI Coach', url: CASE_SOURCES.companyCase },
+      citation: [CASE_SOURCES.companyCase, CASE_SOURCES.chatCode, CASE_SOURCES.reviewCode],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: localeUrl(locale) },
+        { '@type': 'ListItem', position: 2, name: copy.metaTitle, item: url },
+      ],
+    },
+  ];
 }
