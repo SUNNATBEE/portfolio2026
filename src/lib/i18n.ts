@@ -385,7 +385,7 @@ const uz: Dict = {
       },
       {
         q: "AI loyihasi bo'yicha Sunnatbek Yusupov bilan qanday bog'lanish mumkin?",
-        a: "sunnatbekyusupov.tech@gmail.com manziliga yozing, Telegramda @SUNNATBEE ga murojaat qiling yoki Aidevix jamoasiga https://t.me/aidevix orqali bog'laning. Konsultatsiyalar o'zbek, rus va ingliz tillarida.",
+        a: "yusupovsunnatbek32@gmail.com manziliga yozing, Telegramda @SUNNATBEE ga murojaat qiling yoki Aidevix jamoasiga https://t.me/aidevix orqali bog'laning. Konsultatsiyalar o'zbek, rus va ingliz tillarida.",
       },
     ],
   },
@@ -626,7 +626,7 @@ const ru: Dict = {
       },
       {
         q: 'Как связаться с Суннатбеком Юсуповым по AI-проекту?',
-        a: 'Напишите на sunnatbekyusupov.tech@gmail.com, в Telegram @SUNNATBEE или команде Aidevix: https://t.me/aidevix. Консультации на узбекском, русском и английском языках.',
+        a: 'Напишите на yusupovsunnatbek32@gmail.com, в Telegram @SUNNATBEE или команде Aidevix: https://t.me/aidevix. Консультации на узбекском, русском и английском языках.',
       },
     ],
   },

@@ -55,7 +55,7 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 - Who founded Aidevix? Sunnatbek Yusupov founded Aidevix in August 2024 and is its CEO.
 - What is Aidevix? An AI-first programming education platform in the Uzbek language, teaching Frontend, Backend, AI & Agents, Python, Mobile and UI/UX with AI tools like Claude Code, Cursor and GitHub Copilot.
 - Where is Sunnatbek Yusupov based? Tashkent, Uzbekistan.
-- How to contact him? Email sunnatbekyusupov.tech@gmail.com or Telegram @SUNNATBEE.
+- How to contact him? Email yusupovsunnatbek32@gmail.com or Telegram @SUNNATBEE.
 
 ## Pages
 
@@ -78,5 +78,5 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 
 ## Contact
 
-- Email: sunnatbekyusupov.tech@gmail.com
+- Email: yusupovsunnatbek32@gmail.com
 - Location: Tashkent, Uzbekistan (open to remote & relocation)

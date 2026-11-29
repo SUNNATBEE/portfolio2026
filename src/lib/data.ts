@@ -12,7 +12,7 @@ export const SITE = {
   subRole: 'AI Integration & Automation Specialist, Frontend Engineer',
   tagline: 'Building AI-first programming education in Uzbekistan.',
   location: 'Tashkent, Uzbekistan',
-  email: 'sunnatbekyusupov.tech@gmail.com',
+  email: 'yusupovsunnatbek32@gmail.com',
   // Profesional foto: public/sunnatbek-yusupov.jpg ga qo'ying (kvadrat, ~800x800).
   // Fayl bo'lmasa Avatar komponenti "SY" bosh harflariga tushadi.
   avatar: '/sunnatbek-yusupov.jpg',
@@ -323,7 +323,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How can I contact Sunnatbek Yusupov about an AI project?',
-    a: 'Email sunnatbekyusupov.tech@gmail.com, message @SUNNATBEE on Telegram, or reach the Aidevix team at https://t.me/aidevix. Consultations are available in Uzbek, Russian and English.',
+    a: 'Email yusupovsunnatbek32@gmail.com, message @SUNNATBEE on Telegram, or reach the Aidevix team at https://t.me/aidevix. Consultations are available in Uzbek, Russian and English.',
   },
 ];
 
