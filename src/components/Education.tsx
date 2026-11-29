@@ -50,32 +50,41 @@ export default function Education({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <Reveal>
-          <div className="card mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="font-display text-lg font-bold text-ink">{t.masterclass.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{t.masterclass.text}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
+        {/* Two offers, each with its own enquiry button. */}
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <Reveal>
+            <article className="card flex h-full flex-col gap-4 p-6">
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink">{t.course.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{t.course.text}</p>
+              </div>
               <a
                 href={t.courseCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+                className="mt-auto inline-flex items-center gap-2 self-start rounded-lg bg-accent-strong px-5 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
               >
                 {t.courseCta.label} <FiArrowUpRight size={15} aria-hidden="true" />
               </a>
+            </article>
+          </Reveal>
+          <Reveal>
+            <article className="card flex h-full flex-col gap-4 p-6">
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink">{t.masterclass.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{t.masterclass.text}</p>
+              </div>
               <a
                 href={t.masterclassCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-5 py-3 font-medium text-ink transition-colors hover:border-accent/40"
+                className="mt-auto inline-flex items-center gap-2 self-start rounded-lg border border-line bg-surface-2/60 px-5 py-3 font-medium text-ink transition-colors hover:border-accent/40"
               >
                 {t.masterclassCta.label} <FiArrowUpRight size={15} aria-hidden="true" />
               </a>
-            </div>
-          </div>
-        </Reveal>
+            </article>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

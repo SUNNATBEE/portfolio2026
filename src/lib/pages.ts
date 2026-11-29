@@ -21,6 +21,8 @@ export type TeachingCopy = {
   // The two counts are independent (groups may overlap) — never sum them.
   stats: { value: string; label: string }[];
   audiences: { title: string; text: string; link?: { label: string; href: string } }[];
+  // Author-confirmed details only: format and language are known, price is not yet.
+  course: { title: string; text: string };
   masterclass: { title: string; text: string };
   courseCta: { label: string; href: string };
   masterclassCta: { label: string; href: string };
@@ -56,9 +58,13 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
         link: { label: 'Case study: how the AI Coach was built', href: casePath('en') },
       },
     ],
+    course: {
+      title: 'Professional AI course',
+      text: 'Offline, taught in Uzbek. I teach the lessons myself. The price will be announced soon.',
+    },
     masterclass: {
-      title: 'AI masterclass — in preparation',
-      text: 'I am preparing an AI masterclass. The date and registration are not confirmed yet — message me and I will send the details once they are fixed.',
+      title: 'Masterclass: “AI secrets you didn’t know”',
+      text: 'In preparation. The date and registration are not confirmed yet — message me and I will send the details once they are fixed.',
     },
     courseCta: { label: 'Ask about a course', href: askLink('Hello! I would like to ask about your AI course.') },
     masterclassCta: {
@@ -90,9 +96,13 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
         link: { label: 'Keys: AI Coach qanday qurilgan', href: casePath('uz') },
       },
     ],
+    course: {
+      title: 'Professional AI kursi',
+      text: "Oflayn, o'zbek tilida. Darslarni o'zim o'taman. Narxi tez kunda e'lon qilinadi.",
+    },
     masterclass: {
-      title: "AI bo'yicha masterklass — tayyorlanmoqda",
-      text: "AI bo'yicha masterklass tayyorlayapman. Sana va ro'yxatdan o'tish tartibi hali tasdiqlanmagan — yozing, aniq bo'lishi bilan ma'lumot yuboraman.",
+      title: 'Masterklass: «AI haqida siz bilmagan sirlar»',
+      text: "Tayyorlanmoqda. Sana va ro'yxatdan o'tish tartibi hali tasdiqlanmagan — yozing, aniq bo'lishi bilan ma'lumot yuboraman.",
     },
     courseCta: { label: "Kurs haqida so'rash", href: askLink("Assalomu alaykum! AI kursi haqida so'ramoqchi edim.") },
     masterclassCta: {
@@ -124,9 +134,13 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
         link: { label: 'Кейс: как устроен AI Coach', href: casePath('ru') },
       },
     ],
+    course: {
+      title: 'Профессиональный курс по ИИ',
+      text: 'Офлайн, на узбекском языке. Занятия веду сам. Стоимость будет объявлена в ближайшее время.',
+    },
     masterclass: {
-      title: 'Мастер-класс по ИИ — готовится',
-      text: 'Я готовлю мастер-класс по ИИ. Дата и порядок регистрации пока не подтверждены — напишите, и я пришлю детали, как только они будут известны.',
+      title: 'Мастер-класс: «Секреты ИИ, о которых вы не знали»',
+      text: 'Готовится. Дата и порядок регистрации пока не подтверждены — напишите, и я пришлю детали, как только они будут известны.',
     },
     courseCta: { label: 'Спросить о курсе', href: askLink('Здравствуйте! Хочу узнать о вашем курсе по ИИ.') },
     masterclassCta: {
