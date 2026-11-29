@@ -60,7 +60,7 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
     ],
     course: {
       title: 'Professional AI course',
-      text: 'Offline, taught in Uzbek. I teach the lessons myself. The price will be announced soon.',
+      text: 'For adults, beginners and business owners. Offline, taught in Uzbek. I teach the lessons myself. The price will be announced soon.',
     },
     masterclass: {
       title: 'Masterclass: “AI secrets you didn’t know”',
@@ -98,7 +98,7 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
     ],
     course: {
       title: 'Professional AI kursi',
-      text: "Oflayn, o'zbek tilida. Darslarni o'zim o'taman. Narxi tez kunda e'lon qilinadi.",
+      text: "Katta yoshdagilar, boshlovchilar va biznes egalari uchun. Oflayn, o'zbek tilida. Darslarni o'zim o'taman. Narxi tez kunda e'lon qilinadi.",
     },
     masterclass: {
       title: 'Masterklass: «AI haqida siz bilmagan sirlar»',
@@ -136,7 +136,7 @@ export const TEACHING: Record<Locale, TeachingCopy> = {
     ],
     course: {
       title: 'Профессиональный курс по ИИ',
-      text: 'Офлайн, на узбекском языке. Занятия веду сам. Стоимость будет объявлена в ближайшее время.',
+      text: 'Для взрослых, начинающих и владельцев бизнеса. Офлайн, на узбекском языке. Занятия веду сам. Стоимость будет объявлена в ближайшее время.',
     },
     masterclass: {
       title: 'Мастер-класс: «Секреты ИИ, о которых вы не знали»',
