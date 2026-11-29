@@ -19,26 +19,29 @@ export const SITE = {
   cv: '/Sunnatbek_Yusupov_CV.pdf',
   // Schema.org freshness signallari — kontent o'zgarganda qo'lda yangilang.
   createdAt: '2026-07-09',
-  updatedAt: '2026-11-03',
+  updatedAt: '2026-11-29',
 } as const;
 
-export const SOCIALS = [
-  { label: 'LinkedIn', handle: 'in/sunnatbekyusupov', url: 'https://www.linkedin.com/in/sunnatbekyusupov/', icon: 'linkedin' },
-  { label: 'GitHub', handle: 'SunnatbekYusupovTech', url: 'https://github.com/SunnatbekYusupovTech', icon: 'github' },
-  { label: 'Instagram', handle: 'sunnatbekyusupov.tech', url: 'https://www.instagram.com/sunnatbekyusupov.tech', icon: 'instagram' },
-  { label: 'Facebook', handle: 'sunnatbek.yusupov.7', url: 'https://www.facebook.com/sunnatbek.yusupov.7', icon: 'facebook' },
-  { label: 'Telegram', handle: 'SUNNATBEE', url: 'https://t.me/SUNNATBEE', icon: 'telegram' },
-] as const;
+// Every public profile. `hero: true` — shown as an icon in the hero row (one per
+// network); the Contact section lists all of them. `sameAs: false` keeps a link
+// out of Person.sameAs — the YouTube channel belongs to Aidevix (the organization),
+// and mixing it into the person's sameAs would blur the two entities.
+export type Social = { label: string; handle: string; url: string; icon: string; hero?: boolean; sameAs?: boolean };
+
+export const SOCIALS: Social[] = [
+  { label: 'LinkedIn', handle: 'in/sunnatbekyusupov', url: 'https://www.linkedin.com/in/sunnatbekyusupov/', icon: 'linkedin', hero: true },
+  { label: 'GitHub', handle: 'SunnatbekYusupovTech', url: 'https://github.com/SunnatbekYusupovTech', icon: 'github', hero: true },
+  { label: 'Instagram', handle: '@sunnatbekdev', url: 'https://www.instagram.com/sunnatbekdev/', icon: 'instagram', hero: true },
+  { label: 'Instagram', handle: '@sunnatbee', url: 'https://www.instagram.com/sunnatbee/', icon: 'instagram' },
+  { label: 'Instagram', handle: '@sunnat_ceoai', url: 'https://www.instagram.com/sunnat_ceoai/', icon: 'instagram' },
+  { label: 'Facebook', handle: 'sunnatbek.yusupov.7', url: 'https://www.facebook.com/sunnatbek.yusupov.7', icon: 'facebook', hero: true },
+  { label: 'Telegram', handle: '@SUNNATBEE', url: 'https://t.me/SUNNATBEE', icon: 'telegram', hero: true },
+  { label: 'YouTube', handle: '@aidevix', url: 'https://www.youtube.com/@aidevix', icon: 'youtube', hero: true, sameAs: false },
+];
 
 // sameAs uchun faqat shaxsning o'z profillari. aidevix.uz — bu tashkilot sayti,
 // u Person'ga worksFor/founder orqali bog'langan (sameAs'da bo'lsa entity aralashadi).
-export const SAME_AS = [
-  'https://www.linkedin.com/in/sunnatbekyusupov/',
-  'https://github.com/SunnatbekYusupovTech',
-  'https://www.instagram.com/sunnatbekyusupov.tech',
-  'https://www.facebook.com/sunnatbek.yusupov.7',
-  'https://t.me/SUNNATBEE',
-] as const;
+export const SAME_AS = SOCIALS.filter((s) => s.sameAs !== false).map((s) => s.url);
 
 export const ABOUT = [
   "I'm Sunnatbek Yusupov — a Frontend Engineer, AI Integration Specialist and the Founder & CEO of Aidevix, an AI-first programming education platform built for the Uzbek-speaking world.",
@@ -67,6 +70,16 @@ export type Experience = {
 };
 
 export const EXPERIENCE: Experience[] = [
+  {
+    role: 'CTO & Project Manager',
+    company: 'CEO AI',
+    url: 'https://ceo-ai-sepia.vercel.app/',
+    period: 'Sep 2026 — Present',
+    points: [
+      'CTO and project manager at CEO AI, a company delivering AI integration and AI agents for businesses in Uzbekistan.',
+      'Own the technical architecture and delivery of client projects — from scoping and pilot to production rollout.',
+    ],
+  },
   {
     role: 'Head of IT / Project Manager',
     company: 'Turkish Baby & Adamari',
@@ -204,7 +217,7 @@ export const PROJECTS: Project[] = [
     description:
       'Scalable Node.js/Express API powering the Aidevix platform — auth, courses, video delivery, ranking and payments.',
     tags: ['Node.js', 'Express', 'MongoDB', 'TypeScript'],
-    href: 'https://github.com/SunnatbekYusupovTech',
+    href: 'https://github.com/SunnatbekYusupovTech/aidevixBackend',
     meta: 'Architecture · Backend',
   },
   {
@@ -212,7 +225,7 @@ export const PROJECTS: Project[] = [
     description:
       'The Aidevix mobile experience — bringing courses, the AI Coach and progress tracking to a native-feeling app.',
     tags: ['React', 'TypeScript', 'Mobile'],
-    href: 'https://github.com/SunnatbekYusupovTech',
+    href: 'https://github.com/SunnatbekYusupovTech/AidevixApp',
     meta: 'Product · Mobile',
   },
   {

@@ -42,7 +42,7 @@ export default function Hero({ locale }: { locale: Locale }) {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
               >
                 {dict.hero.getInTouch} <FiArrowUpRight aria-hidden="true" />
               </a>
@@ -64,8 +64,8 @@ export default function Hero({ locale }: { locale: Locale }) {
             </div>
 
             <ul className="mt-8 flex flex-wrap items-center gap-3">
-              {SOCIALS.map((s) => (
-                <li key={s.label}>
+              {SOCIALS.filter((s) => s.hero).map((s) => (
+                <li key={s.url}>
                   <a
                     href={s.url}
                     target="_blank"

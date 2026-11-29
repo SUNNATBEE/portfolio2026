@@ -27,6 +27,7 @@ const personSchema = {
     'Founder & CEO at Aidevix',
     'AI Integration & Automation Specialist',
     'AI Consultant',
+    'CTO & Project Manager at CEO AI',
     'Head of IT / Project Manager at Turkish Baby & Adamari',
     'Frontend Engineer',
   ],
@@ -86,6 +87,12 @@ const personSchema = {
       '@id': 'https://aidevix.uz/#organization',
       name: AIDEVIX.name,
       url: AIDEVIX.url,
+    },
+    {
+      '@type': 'Organization',
+      name: 'CEO AI',
+      url: 'https://ceo-ai-sepia.vercel.app/',
+      description: 'AI integration and AI agents for businesses in Uzbekistan — CTO & Project Manager',
     },
     {
       '@type': 'Organization',

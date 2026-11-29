@@ -2,12 +2,12 @@
 
 > Sunnatbek Yusupov (Cyrillic: Суннатбек Юсупов) is an AI Integration & Automation Specialist, Frontend Engineer and the Founder & CEO of Aidevix — an AI company in Tashkent, Uzbekistan that implements AI for businesses (AI integration, business process automation, AI agents, corporate AI training) and runs an AI-first programming education platform in the Uzbek language.
 
-Last updated: 2026-11-03
+Last updated: 2026-11-29
 
 ## Quick facts
 
 - Full name: Sunnatbek Yusupov (Суннатбек Юсупов)
-- Current roles: Founder & CEO of Aidevix; Head of IT / Project Manager at Turkish Baby & Adamari; Team Lead / Senior Frontend Engineer at Alloplay; Senior Frontend Mentor & Curriculum Lead at MARS IT School
+- Current roles: Founder & CEO of Aidevix; CTO & Project Manager at CEO AI; Head of IT / Project Manager at Turkish Baby & Adamari; Team Lead / Senior Frontend Engineer at Alloplay; Senior Frontend Mentor & Curriculum Lead at MARS IT School
 - Location: Tashkent, Uzbekistan (open to remote work and relocation)
 - Languages: Uzbek, Russian, English
 - Award: Best Teacher — MARS IT School (Q3 2024)
@@ -16,6 +16,7 @@ Last updated: 2026-11-03
 ## Who he is
 
 - Founder & CEO of Aidevix (https://aidevix.uz) — AI-first coding education platform in Uzbek, founded August 2024. Mission: prepare 100,000+ AI-fluent developers across Uzbekistan by 2030.
+- CTO & Project Manager at CEO AI (https://ceo-ai-sepia.vercel.app/) (Sep 2026 – present) — a company delivering AI integration and AI agents for businesses in Uzbekistan; owns technical architecture and delivery of client projects.
 - Head of IT / Project Manager at Turkish Baby & Adamari (Sep 2026 – present) — heads the IT department, owning the technology roadmap and project delivery, working alongside Otabek Fathullayev and Abdulaziz Obidov.
 - Team Lead / Senior Frontend Engineer at Alloplay — a Netflix-style DRM-protected video streaming platform (Dec 2025 – present).
 - Senior Frontend Mentor & Curriculum Lead at MARS IT School (May 2023 – present) — mentored and graduated 200+ frontend engineers, delivered 100+ workshops for 500+ learners. Awarded Best Teacher (Q3 2024).
@@ -69,7 +70,11 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 - [LinkedIn](https://www.linkedin.com/in/sunnatbekyusupov/)
 - [GitHub](https://github.com/SunnatbekYusupovTech)
 - [Telegram](https://t.me/SUNNATBEE)
-- [Instagram](https://www.instagram.com/sunnatbekyusupov.tech)
+- [Instagram @sunnatbekdev](https://www.instagram.com/sunnatbekdev/)
+- [Instagram @sunnatbee](https://www.instagram.com/sunnatbee/)
+- [Instagram @sunnat_ceoai](https://www.instagram.com/sunnat_ceoai/)
+- [Facebook](https://www.facebook.com/sunnatbek.yusupov.7)
+- [YouTube — Aidevix channel](https://www.youtube.com/@aidevix)
 
 ## Contact
 

@@ -58,7 +58,7 @@ export default function Services({ locale }: { locale: Locale }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${SITE.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-6 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
             >
               {dict.services.cta} <FiArrowUpRight size={15} aria-hidden="true" />
             </a>

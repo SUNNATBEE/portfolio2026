@@ -13,6 +13,8 @@ const config: Config = {
         muted: '#8A8F9A',
         faint: '#5A5F6B',
         accent: '#6366F1',
+        // Solid-button background: white text on #6366F1 is 4.46:1 (fails WCAG AA), on this it is 6.3:1.
+        'accent-strong': '#4F46E5',
         'accent-2': '#22D3EE',
       },
       fontFamily: {

@@ -23,12 +23,12 @@ export default function About({ locale }: { locale: Locale }) {
           <Reveal delay={0.1}>
             <dl className="grid grid-cols-2 gap-3">
               {STATS.map((s, i) => (
-                <div key={s.label} className="card p-5">
-                  <dt className="sr-only">{dict.statLabels[i]}</dt>
-                  <dd className="font-display text-2xl font-bold text-ink">{s.value}</dd>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-faint">
+                // dt must precede dd inside a <dl> group; col-reverse keeps the value on top visually.
+                <div key={s.label} className="card flex flex-col-reverse p-5">
+                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-wider text-faint">
                     {dict.statLabels[i]}
-                  </p>
+                  </dt>
+                  <dd className="font-display text-2xl font-bold text-ink">{s.value}</dd>
                 </div>
               ))}
             </dl>

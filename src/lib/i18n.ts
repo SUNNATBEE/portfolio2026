@@ -50,7 +50,9 @@ export type Dict = {
     eyebrow: string;
     title: string;
     achievements: { title: string; detail: string; year: string }[];
-    // Aligned by index with GALLERY in data.ts (src/alt stay English for image SEO).
+    // Aligned by index with GALLERY in data.ts. `alts` follow the page language;
+    // the image sitemap keeps the English alt from data.ts.
+    alts: string[];
     captions: string[];
   };
   skills: { eyebrow: string; title: string; groupTitles: string[] };
@@ -116,6 +118,7 @@ const en: Dict = {
     eyebrow: 'in the field',
     title: 'Highlights',
     achievements: ACHIEVEMENTS,
+    alts: GALLERY.map((g) => g.alt),
     captions: GALLERY.map((g) => g.caption),
   },
   skills: {
@@ -193,6 +196,14 @@ const uz: Dict = {
     title: 'Tajriba',
     jobs: [
       {
+        role: 'CTO va Project Manager',
+        period: '2026 sen — hozir',
+        points: [
+          "CEO AI kompaniyasida CTO va loyiha menejeriman — kompaniya O'zbekiston bizneslari uchun AI integratsiya va AI agentlar yaratadi.",
+          "Mijoz loyihalarining texnik arxitekturasi va yetkazib berilishi uchun javobgarman — talablarni aniqlash va pilotdan production'gacha.",
+        ],
+      },
+      {
         role: "IT bo'limi rahbari / Project Manager",
         period: '2026 sen — hozir',
         points: [
@@ -261,6 +272,14 @@ const uz: Dict = {
       { title: 'Asoschi va CEO — Aidevix', detail: "O'zbek tilidagi AI-first dasturlash maktabi", year: '2024' },
       { title: 'Team Lead — Alloplay', detail: 'DRM video striming · Next.js katta miqyosda', year: '2025' },
       { title: '200+ muhandis tayyorlandi', detail: "100+ seminar · 500+ o'quvchi", year: '2022—' },
+    ],
+    alts: [
+      "Sunnatbek Yusupov Toshkentdagi MARS IT School'da dasturlash darsini o'tmoqda",
+      "Sunnatbek Yusupovning «Eng yaxshi o'qituvchi» mukofoti, MARS IT School, 2024-yil 3-chorak",
+      'Sunnatbek Yusupov IT Park tashkil etgan GameDev Day Uzbekistan tadbirida',
+      'Sunnatbek Yusupov Samarqanddagi Registon maydonida',
+      'Sunnatbek Yusupov MARS IT School jamoasi bilan',
+      "Aidevix asoschisi va CEO'si Sunnatbek Yusupovning portreti",
     ],
     captions: [
       "MARS IT School'da dars o'tmoqda",
@@ -418,6 +437,14 @@ const ru: Dict = {
     title: 'Опыт работы',
     jobs: [
       {
+        role: 'CTO и Project Manager',
+        period: 'сен 2026 — наст. время',
+        points: [
+          'CTO и руководитель проектов в компании CEO AI, которая занимается AI-интеграцией и AI-агентами для бизнеса в Узбекистане.',
+          'Отвечаю за техническую архитектуру и реализацию клиентских проектов — от постановки задачи и пилота до запуска в production.',
+        ],
+      },
+      {
         role: 'Руководитель IT-отдела / Project Manager',
         period: 'сен 2026 — наст. время',
         points: [
@@ -486,6 +513,14 @@ const ru: Dict = {
       { title: 'Основатель и CEO — Aidevix', detail: 'AI-first школа программирования на узбекском', year: '2024' },
       { title: 'Team Lead — Alloplay', detail: 'DRM-видеостриминг · Next.js в масштабе', year: '2025' },
       { title: '200+ инженеров подготовлено', detail: '100+ воркшопов · 500+ студентов', year: '2022—' },
+    ],
+    alts: [
+      'Суннатбек Юсупов ведёт занятие по программированию в MARS IT School в Ташкенте',
+      'Награда «Лучший преподаватель» Суннатбека Юсупова, MARS IT School, 3-й квартал 2024',
+      'Суннатбек Юсупов на GameDev Day Uzbekistan, организованном IT Park',
+      'Суннатбек Юсупов на площади Регистан в Самарканде',
+      'Суннатбек Юсупов с командой MARS IT School',
+      'Портрет Суннатбека Юсупова, основателя и CEO Aidevix',
     ],
     captions: [
       'Преподавание в MARS IT School',

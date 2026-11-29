@@ -63,7 +63,9 @@ const SHARE_IMAGE = {
 export function buildMetadata(locale: Locale): Metadata {
   const dict = getDict(locale);
   const url = localeUrl(locale);
-  const others = (['en_US', 'uz_UZ', 'ru_RU'] as const).filter((l) => l !== dict.meta.ogLocale);
+  // Alt text follows the page language (it was English on /uz and /ru).
+  const shareImage = { ...SHARE_IMAGE, alt: dict.meta.title };
+  const others =(['en_US', 'uz_UZ', 'ru_RU'] as const).filter((l) => l !== dict.meta.ogLocale);
 
   return {
     metadataBase: new URL(SITE.url),
@@ -83,7 +85,7 @@ export function buildMetadata(locale: Locale): Metadata {
     },
     openGraph: {
       type: 'profile',
-      images: [SHARE_IMAGE],
+      images: [shareImage],
       url,
       siteName: SITE.name,
       title: dict.meta.title,
@@ -97,7 +99,7 @@ export function buildMetadata(locale: Locale): Metadata {
       card: 'summary_large_image',
       title: dict.meta.title,
       description: dict.meta.description,
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
     verification: {
       google: 'vug4DeupYoJ3V1zIEKH59ltdfWWyKMqSwCktgXp2kB0',

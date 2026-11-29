@@ -39,7 +39,7 @@ export default function Gallery({ locale }: { locale: Locale }) {
                 <div className={`relative w-full ${item.wide ? 'aspect-[16/10]' : 'aspect-[4/5]'}`}>
                   <Image
                     src={item.src}
-                    alt={item.alt}
+                    alt={dict.highlights.alts[i]}
                     fill
                     sizes={
                       item.wide

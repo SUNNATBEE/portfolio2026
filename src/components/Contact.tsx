@@ -27,7 +27,7 @@ export default function Contact({ locale }: { locale: Locale }) {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-6 py-3.5 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
                 >
                   <FiMail aria-hidden="true" /> {SITE.email}
                 </a>
@@ -43,13 +43,14 @@ export default function Contact({ locale }: { locale: Locale }) {
               <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                 {SOCIALS.map((s) => (
                   <a
-                    key={s.label}
+                    key={s.url}
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-4 py-2 text-sm text-muted transition-colors hover:border-accent/40 hover:text-ink"
                   >
                     <SocialIcon name={s.icon} size={16} /> {s.label}
+                    {s.icon === 'instagram' && <span className="text-faint">{s.handle}</span>}
                     <FiArrowUpRight size={13} aria-hidden="true" className="text-faint" />
                   </a>
                 ))}
