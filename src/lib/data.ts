@@ -36,7 +36,7 @@ export const SOCIALS: Social[] = [
   { label: 'Instagram', handle: '@sunnat_ceoai', url: 'https://www.instagram.com/sunnat_ceoai/', icon: 'instagram' },
   { label: 'Facebook', handle: 'sunnatbek.yusupov.7', url: 'https://www.facebook.com/sunnatbek.yusupov.7', icon: 'facebook', hero: true },
   { label: 'Telegram', handle: '@SUNNATBEE', url: 'https://t.me/SUNNATBEE', icon: 'telegram', hero: true },
-  { label: 'YouTube', handle: '@aidevix', url: 'https://www.youtube.com/@aidevix', icon: 'youtube', hero: true, sameAs: false },
+  { label: 'Aidevix YouTube', handle: '@aidevix', url: 'https://www.youtube.com/@aidevix', icon: 'youtube', hero: true, sameAs: false },
 ];
 
 // sameAs uchun faqat shaxsning o'z profillari. aidevix.uz — bu tashkilot sayti,
