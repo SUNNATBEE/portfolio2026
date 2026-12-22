@@ -3,7 +3,7 @@
 // and are referenced here; uz/ru are full translations of the same content.
 // Non-linguistic data (URLs, emails, image srcs, tech tags) stays in data.ts.
 // ─────────────────────────────────────────────────────────────────────────────
-import { ABOUT, ACHIEVEMENTS, AIDEVIX, EXPERIENCE, FAQ, GALLERY, NAV, PROJECTS, SERVICES, SITE, SKILLS, STATS } from './data';
+import { ABOUT, ACHIEVEMENTS, AIDEVIX, CEO_AI, EXPERIENCE, FAQ, GALLERY, NAV, PROJECTS, SERVICES, SITE, SKILLS, STATS } from './data';
 
 export const LOCALES = ['en', 'uz', 'ru'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -46,6 +46,7 @@ export type Dict = {
     missionLabel: string;
     mission: string;
   };
+  ceoAi: { eyebrow: string; badge: string; heading: string; description: string; visit: string };
   highlights: {
     eyebrow: string;
     title: string;
@@ -113,6 +114,14 @@ const en: Dict = {
       'Structured, project-based courses across Frontend, Backend, AI & Agents, Python, Mobile and UI/UX — backed by a 24/7 AI Coach, verifiable certificates and a gamified leaderboard.',
     missionLabel: 'Mission:',
     mission: 'prepare 100,000+ AI-fluent developers across Uzbekistan by 2030.',
+  },
+  ceoAi: {
+    eyebrow: 'where I work',
+    badge: 'CTO & Project Manager',
+    heading: 'AI agents for business in Uzbekistan',
+    description:
+      CEO_AI.description,
+    visit: 'Visit ceo-ai.uz',
   },
   highlights: {
     eyebrow: 'in the field',
@@ -265,6 +274,14 @@ const uz: Dict = {
     missionLabel: 'Missiya:',
     mission: "2030-yilgacha O'zbekiston bo'ylab 100 000+ AI'ni erkin qo'llaydigan dasturchini tayyorlash.",
   },
+  ceoAi: {
+    eyebrow: 'qayerda ishlayman',
+    badge: 'CTO va Project Manager',
+    heading: 'Biznes uchun AI agentlar',
+    description:
+      "CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi.",
+    visit: "ceo-ai.uz saytiga o'tish",
+  },
   highlights: {
     eyebrow: 'amalda',
     title: 'Yutuqlar',
@@ -383,6 +400,10 @@ const uz: Dict = {
       {
         q: 'Aidevix nima?',
         a: "Aidevix (aidevix.uz) — 2024-yil avgustda Sunnatbek Yusupov tomonidan Toshkentda asos solingan AI kompaniyasi. U o'zbek tilidagi AI-first dasturlash ta'limi platformasini yuritadi hamda O'zbekistondagi kompaniyalar uchun AI integratsiya, biznesni avtomatlashtirish, AI agentlar yaratish va korporativ AI treninglarini taqdim etadi.",
+      },
+      {
+        q: 'CEO AI nima?',
+        a: "CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi. Sunnatbek Yusupov — kompaniyaning CTO va loyiha menejeri. Sayt: ceo-ai.uz.",
       },
       {
         q: "AI loyihasi bo'yicha Sunnatbek Yusupov bilan qanday bog'lanish mumkin?",
@@ -507,6 +528,14 @@ const ru: Dict = {
     missionLabel: 'Миссия:',
     mission: 'подготовить к 2030 году 100 000+ разработчиков по всему Узбекистану, свободно владеющих AI.',
   },
+  ceoAi: {
+    eyebrow: 'где я работаю',
+    badge: 'CTO и руководитель проектов',
+    heading: 'ИИ-агенты для бизнеса в Узбекистане',
+    description:
+      'CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель.',
+    visit: 'Перейти на ceo-ai.uz',
+  },
   highlights: {
     eyebrow: 'в деле',
     title: 'Достижения',
@@ -625,6 +654,10 @@ const ru: Dict = {
       {
         q: 'Что такое Aidevix?',
         a: 'Aidevix (aidevix.uz) — AI-компания из Ташкента, основанная Суннатбеком Юсуповым в августе 2024 года. Она развивает AI-first платформу обучения программированию на узбекском языке и предоставляет AI-интеграцию, автоматизацию бизнеса, разработку AI-агентов и корпоративное обучение AI для компаний в Узбекистане.',
+      },
+      {
+        q: 'Что такое CEO AI?',
+        a: 'CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель. Суннатбек Юсупов — CTO и руководитель проектов компании. Сайт: ceo-ai.uz.',
       },
       {
         q: 'Как связаться с Суннатбеком Юсуповым по AI-проекту?',

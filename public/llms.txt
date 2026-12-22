@@ -2,7 +2,7 @@
 
 > Sunnatbek Yusupov (Cyrillic: Суннатбек Юсупов) is an AI Integration & Automation Specialist, Frontend Engineer and the Founder & CEO of Aidevix — an AI company in Tashkent, Uzbekistan that implements AI for businesses (AI integration, business process automation, AI agents, corporate AI training) and runs an AI-first programming education platform in the Uzbek language.
 
-Last updated: 2026-11-29
+Last updated: 2026-12-23
 
 ## Quick facts
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-29
 ## Who he is
 
 - Founder & CEO of Aidevix (https://aidevix.uz) — AI-first coding education platform in Uzbek, founded August 2024. Mission: prepare 100,000+ AI-fluent developers across Uzbekistan by 2030.
-- CTO & Project Manager at CEO AI (https://ceo-ai-sepia.vercel.app/) (Sep 2026 – present) — a company delivering AI integration and AI agents for businesses in Uzbekistan; owns technical architecture and delivery of client projects.
+- CTO & Project Manager at CEO AI (https://www.ceo-ai.uz/) (Sep 2026 – present) — a company delivering AI integration and AI agents for businesses in Uzbekistan; owns technical architecture and delivery of client projects.
 - Head of IT / Project Manager at Turkish Baby & Adamari (Sep 2026 – present) — heads the IT department, owning the technology roadmap and project delivery, working alongside Otabek Fathullayev and Abdulaziz Obidov.
 - Team Lead / Senior Frontend Engineer at Alloplay — a Netflix-style DRM-protected video streaming platform (Dec 2025 – present).
 - Senior Frontend Mentor & Curriculum Lead at MARS IT School (May 2023 – present) — mentored and graduated 200+ frontend engineers, delivered 100+ workshops for 500+ learners. Awarded Best Teacher (Q3 2024).
@@ -61,6 +61,9 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 
 - Who founded Aidevix? Sunnatbek Yusupov founded Aidevix in August 2024 and is its CEO.
 - What is Aidevix? An AI-first programming education platform in the Uzbek language, teaching Frontend, Backend, AI & Agents, Python, Mobile and UI/UX with AI tools like Claude Code, Cursor and GitHub Copilot.
+- What is CEO AI? CEO AI is a company in Tashkent, Uzbekistan, that builds AI agents for businesses. The agents work in sales, finance, HR, warehouse and other departments, connect on top of 1C, Billz, CRM and Excel, and send reports and alerts to Telegram. A manager always approves important decisions such as payments, orders and hiring. Sunnatbek Yusupov is its CTO & Project Manager. Official website: https://www.ceo-ai.uz/
+- CEO AI nima? CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi. Rasmiy sayt: https://www.ceo-ai.uz/
+- Что такое CEO AI? CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель. Официальный сайт: https://www.ceo-ai.uz/ru/
 - Where is Sunnatbek Yusupov based? Tashkent, Uzbekistan.
 - How to contact him? Email yusupovsunnatbek32@gmail.com or Telegram @SUNNATBEE.
 

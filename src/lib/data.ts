@@ -19,7 +19,7 @@ export const SITE = {
   cv: '/Sunnatbek_Yusupov_CV.pdf',
   // Schema.org freshness signallari — kontent o'zgarganda qo'lda yangilang.
   createdAt: '2026-07-09',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-23',
 } as const;
 
 // Every public profile. `hero: true` — shown as an icon in the hero row (one per
@@ -73,7 +73,7 @@ export const EXPERIENCE: Experience[] = [
   {
     role: 'CTO & Project Manager',
     company: 'CEO AI',
-    url: 'https://ceo-ai-sepia.vercel.app/',
+    url: 'https://www.ceo-ai.uz/',
     period: 'Sep 2026 — Present',
     points: [
       'CTO and project manager at CEO AI, a company delivering AI integration and AI agents for businesses in Uzbekistan.',
@@ -259,6 +259,28 @@ export const AIDEVIX = {
   ],
 } as const;
 
+// CEO AI — the company where Sunnatbek is CTO & Project Manager. The description
+// is the official one from ceo-ai.uz (uz/ru versions live in i18n.ts). `id` is the
+// company's own Organization @id, so both sites describe one entity.
+export const CEO_AI = {
+  name: 'CEO AI',
+  id: 'https://www.ceo-ai.uz/#org',
+  url: 'https://www.ceo-ai.uz/',
+  // The company site has the same three languages — link each visitor to theirs.
+  localeUrls: {
+    en: 'https://www.ceo-ai.uz/en/',
+    uz: 'https://www.ceo-ai.uz/',
+    ru: 'https://www.ceo-ai.uz/ru/',
+  },
+  description:
+    'CEO AI is a company in Tashkent, Uzbekistan, that builds AI agents for businesses. The agents work in sales, finance, HR, warehouse and other departments, connect on top of 1C, Billz, CRM and Excel, and send reports and alerts to Telegram. A manager always approves important decisions such as payments, orders and hiring.',
+  socials: [
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/ceo-ai-uz/' },
+    { label: 'Telegram', url: 'https://t.me/ceoaiuz' },
+    { label: 'Instagram', url: 'https://www.instagram.com/ceoai_uzbekistan/' },
+  ],
+} as const;
+
 // Services — the topical queries this site must answer for Google/Yandex and
 // LLM answer engines ("who does AI integration / automation / AI agents /
 // AI training in Uzbekistan?"). Language-neutral keys; copy lives in i18n.ts
@@ -320,6 +342,10 @@ export const FAQ: { q: string; a: string }[] = [
   {
     q: 'What is Aidevix?',
     a: 'Aidevix (aidevix.uz) is a Tashkent-based AI company founded by Sunnatbek Yusupov in August 2024. It runs an AI-first programming education platform in Uzbek and provides AI integration, business automation, AI agent development and corporate AI training for companies in Uzbekistan.',
+  },
+  {
+    q: 'What is CEO AI?',
+    a: `${CEO_AI.description} Sunnatbek Yusupov is its CTO and project manager. Website: ceo-ai.uz.`,
   },
   {
     q: 'How can I contact Sunnatbek Yusupov about an AI project?',

@@ -1,4 +1,4 @@
-import { AIDEVIX, SAME_AS, SERVICES, SITE } from './data';
+import { AIDEVIX, CEO_AI, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
 import { CASE, CASE_DATES, CASE_SOURCES, caseUrl } from './pages';
 
@@ -91,9 +91,11 @@ const personSchema = {
     },
     {
       '@type': 'Organization',
-      name: 'CEO AI',
-      url: 'https://ceo-ai-sepia.vercel.app/',
-      description: 'AI integration and AI agents for businesses in Uzbekistan — CTO & Project Manager',
+      '@id': CEO_AI.id,
+      name: CEO_AI.name,
+      url: CEO_AI.url,
+      description: CEO_AI.description,
+      sameAs: CEO_AI.socials.map((s) => s.url),
     },
     {
       '@type': 'Organization',

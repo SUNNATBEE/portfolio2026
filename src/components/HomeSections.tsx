@@ -7,6 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import Faq from '@/components/Faq';
 import Experience from '@/components/Experience';
 import Aidevix from '@/components/Aidevix';
+import CeoAi from '@/components/CeoAi';
 import Gallery from '@/components/Gallery';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
@@ -27,6 +28,7 @@ export default function HomeSections({ locale }: { locale: Locale }) {
         <Education locale={locale} />
         <Experience locale={locale} />
         <Aidevix locale={locale} />
+        <CeoAi locale={locale} />
         <Gallery locale={locale} />
         <Skills locale={locale} />
         <Projects locale={locale} />
