@@ -28,7 +28,7 @@ const personSchema = {
     'Founder & CEO at Aidevix',
     'AI Integration & Automation Specialist',
     'AI Consultant',
-    'CTO & Project Manager at CEO AI',
+    'Project Manager & AI Specialist at CEO AI',
     'Head of IT / Project Manager at Turkish Baby & Adamari',
     'Frontend Engineer',
   ],

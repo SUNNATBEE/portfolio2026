@@ -71,12 +71,12 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
-    role: 'CTO & Project Manager',
+    role: 'Project Manager & AI Specialist',
     company: 'CEO AI',
     url: 'https://www.ceo-ai.uz/',
     period: 'Sep 2026 — Present',
     points: [
-      'CTO and project manager at CEO AI, a company delivering AI integration and AI agents for businesses in Uzbekistan.',
+      'Project manager and AI specialist at CEO AI, a company delivering AI integration and AI agents for businesses in Uzbekistan.',
       'Own the technical architecture and delivery of client projects — from scoping and pilot to production rollout.',
     ],
   },
@@ -259,7 +259,7 @@ export const AIDEVIX = {
   ],
 } as const;
 
-// CEO AI — the company where Sunnatbek is CTO & Project Manager. The description
+// CEO AI — the company where Sunnatbek is Project Manager & AI Specialist. The description
 // is the official one from ceo-ai.uz (uz/ru versions live in i18n.ts). `id` is the
 // company's own Organization @id, so both sites describe one entity.
 export const CEO_AI = {
@@ -345,7 +345,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'What is CEO AI?',
-    a: `${CEO_AI.description} Sunnatbek Yusupov is its CTO and project manager. Website: ceo-ai.uz.`,
+    a: `${CEO_AI.description} Sunnatbek Yusupov is a project manager and AI specialist there. Website: ceo-ai.uz.`,
   },
   {
     q: 'How can I contact Sunnatbek Yusupov about an AI project?',

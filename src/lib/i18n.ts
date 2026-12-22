@@ -117,7 +117,7 @@ const en: Dict = {
   },
   ceoAi: {
     eyebrow: 'where I work',
-    badge: 'CTO & Project Manager',
+    badge: 'Project Manager & AI Specialist',
     heading: 'AI agents for business in Uzbekistan',
     description:
       CEO_AI.description,
@@ -206,10 +206,10 @@ const uz: Dict = {
     title: 'Tajriba',
     jobs: [
       {
-        role: 'CTO va Project Manager',
+        role: 'Project Manager va AI mutaxassisi',
         period: '2026 sen — hozir',
         points: [
-          "CEO AI kompaniyasida CTO va loyiha menejeriman — kompaniya O'zbekiston bizneslari uchun AI integratsiya va AI agentlar yaratadi.",
+          "CEO AI kompaniyasida loyiha menejeri va AI mutaxassisiman — kompaniya O'zbekiston bizneslari uchun AI integratsiya va AI agentlar yaratadi.",
           "Mijoz loyihalarining texnik arxitekturasi va yetkazib berilishi uchun javobgarman — talablarni aniqlash va pilotdan production'gacha.",
         ],
       },
@@ -276,7 +276,7 @@ const uz: Dict = {
   },
   ceoAi: {
     eyebrow: 'qayerda ishlayman',
-    badge: 'CTO va Project Manager',
+    badge: 'Project Manager va AI mutaxassisi',
     heading: 'Biznes uchun AI agentlar',
     description:
       "CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi.",
@@ -403,7 +403,7 @@ const uz: Dict = {
       },
       {
         q: 'CEO AI nima?',
-        a: "CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi. Sunnatbek Yusupov — kompaniyaning CTO va loyiha menejeri. Sayt: ceo-ai.uz.",
+        a: "CEO AI — Toshkentdagi (O'zbekiston) kompaniya, u biznes uchun AI agentlar quradi. Agentlar sotuv, moliya, HR, ombor va boshqa bo'limlarda ishlaydi, 1C, Billz, CRM va Excel ustiga ulanadi, hisobot va signallarni Telegram'ga yuboradi. To'lov, buyurtma va ishga olish kabi muhim qarorlarni har doim rahbar tasdiqlaydi. Sunnatbek Yusupov — kompaniyada loyiha menejeri va AI mutaxassisi. Sayt: ceo-ai.uz.",
       },
       {
         q: "AI loyihasi bo'yicha Sunnatbek Yusupov bilan qanday bog'lanish mumkin?",
@@ -460,10 +460,10 @@ const ru: Dict = {
     title: 'Опыт работы',
     jobs: [
       {
-        role: 'CTO и Project Manager',
+        role: 'Project Manager и ИИ-специалист',
         period: 'сен 2026 — наст. время',
         points: [
-          'CTO и руководитель проектов в компании CEO AI, которая занимается AI-интеграцией и AI-агентами для бизнеса в Узбекистане.',
+          'Руководитель проектов и ИИ-специалист в компании CEO AI, которая занимается AI-интеграцией и AI-агентами для бизнеса в Узбекистане.',
           'Отвечаю за техническую архитектуру и реализацию клиентских проектов — от постановки задачи и пилота до запуска в production.',
         ],
       },
@@ -530,7 +530,7 @@ const ru: Dict = {
   },
   ceoAi: {
     eyebrow: 'где я работаю',
-    badge: 'CTO и руководитель проектов',
+    badge: 'Руководитель проектов и ИИ-специалист',
     heading: 'ИИ-агенты для бизнеса в Узбекистане',
     description:
       'CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель.',
@@ -657,7 +657,7 @@ const ru: Dict = {
       },
       {
         q: 'Что такое CEO AI?',
-        a: 'CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель. Суннатбек Юсупов — CTO и руководитель проектов компании. Сайт: ceo-ai.uz.',
+        a: 'CEO AI — это компания из Ташкента (Узбекистан), которая создаёт ИИ-агентов для бизнеса. Агенты работают в отделах продаж, финансов, кадров, склада и других, подключаются поверх 1C, Billz, CRM и Excel и присылают отчёты и сигналы в Telegram. Важные решения, такие как оплата, заказ и найм, всегда подтверждает руководитель. Суннатбек Юсупов — руководитель проектов и ИИ-специалист компании. Сайт: ceo-ai.uz.',
       },
       {
         q: 'Как связаться с Суннатбеком Юсуповым по AI-проекту?',
