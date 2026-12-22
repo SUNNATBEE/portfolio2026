@@ -73,6 +73,7 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 - [Portfolio (Oʻzbekcha)](https://sunnatbekyusupov.uz/uz): Uzbek version
 - [Портфолио (Русский)](https://sunnatbekyusupov.uz/ru): Russian version
 - [Case study: how the Aidevix AI Coach was built (author notes)](https://sunnatbekyusupov.uz/case-studies/ai-coach): decisions, limits, what is not measured — also /uz/case-studies/ai-coach and /ru/case-studies/ai-coach
+- [Projects](https://sunnatbekyusupov.uz/projects): Aidevix, its backend and mobile app, Aidevix CLI and AI Coach — also /uz/projects and /ru/projects
 - [CV / Resume (PDF)](https://sunnatbekyusupov.uz/Sunnatbek_Yusupov_CV.pdf): full work history
 
 ## Profiles

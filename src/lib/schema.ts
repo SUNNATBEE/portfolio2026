@@ -1,6 +1,6 @@
-import { AIDEVIX, CEO_AI, SAME_AS, SERVICES, SITE } from './data';
+import { AIDEVIX, CEO_AI, PROJECTS, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
-import { CASE, CASE_DATES, CASE_SOURCES, caseUrl } from './pages';
+import { CASE, CASE_DATES, CASE_SOURCES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
 
 // Canonical Person entity for Google. This site is the authoritative "home" for
 // the Sunnatbek Yusupov entity — sameAs ties every profile (incl. aidevix.uz)
@@ -238,6 +238,56 @@ export function caseStudySchemas(locale: Locale) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SITE.name, item: localeUrl(locale) },
         { '@type': 'ListItem', position: 2, name: copy.metaTitle, item: url },
+      ],
+    },
+  ];
+}
+
+// /projects: the list of projects, all authored by the same Person, plus breadcrumbs.
+export function projectsSchemas(locale: Locale) {
+  const dict = getDict(locale);
+  const copy = PROJECTS_PAGE[locale];
+  const url = projectsUrl(locale);
+  const person = { '@id': `${SITE.url}/#person` };
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${url}#collection`,
+      url,
+      name: copy.title,
+      description: copy.metaDescription,
+      inLanguage: locale,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: person,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: PROJECTS.map((p, i) => {
+          const code = p.href.startsWith('https://github.com/');
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': code ? 'SoftwareSourceCode' : p.href === AIDEVIX.url ? 'WebSite' : 'CreativeWork',
+              name: p.name,
+              description: dict.projects.items[i].description,
+              url: p.href,
+              ...(code ? { codeRepository: p.href } : {}),
+              keywords: p.tags.join(', '),
+              author: person,
+              creator: person,
+            },
+          };
+        }),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: localeUrl(locale) },
+        { '@type': 'ListItem', position: 2, name: dict.projects.title, item: url },
       ],
     },
   ];

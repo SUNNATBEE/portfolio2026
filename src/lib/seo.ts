@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
-import { CASE, CASE_DATES, caseUrl } from './pages';
+import { CASE, CASE_DATES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
 
 // hreflang map rendered on every page — all variants point at each other and
 // x-default falls back to the English root. URLs are byte-identical to each
@@ -154,6 +154,39 @@ export function buildCaseMetadata(locale: Locale): Metadata {
       publishedTime: CASE_DATES.published,
       modifiedTime: CASE_DATES.modified,
       authors: [SITE.url],
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [image],
+    },
+  };
+}
+
+// Metadata for /projects — same approach as the case study.
+export function buildProjectsMetadata(locale: Locale): Metadata {
+  const base = buildMetadata(locale);
+  const copy = PROJECTS_PAGE[locale];
+  const url = projectsUrl(locale);
+  const languages: Record<string, string> = { 'x-default': projectsUrl('en') };
+  for (const l of LOCALES) languages[l] = projectsUrl(l);
+  const image = { ...SHARE_IMAGE, alt: copy.metaTitle };
+
+  return {
+    ...base,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    keywords: undefined,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: SITE.name,
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      locale: getDict(locale).meta.ogLocale,
       images: [image],
     },
     twitter: {

@@ -11,51 +11,38 @@ export default function Contact({ locale }: { locale: Locale }) {
   return (
     <section id="contact" className="scroll-mt-24 py-24">
       <div className="wrap">
-        <SectionHeading index="11" eyebrow={dict.contact.eyebrow} title={dict.contact.title} />
-
         <Reveal>
-          <div className="card relative overflow-hidden p-8 text-center sm:p-12">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-48 rounded-full bg-accent/15 blur-3xl"
-            />
-            <div className="relative">
-              <p className="mx-auto max-w-xl text-lg leading-relaxed text-muted">
-                {dict.contact.blurb}
-              </p>
+          <div className="card grid gap-10 p-7 backdrop-blur-md sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <SectionHeading eyebrow={dict.contact.eyebrow} title={dict.contact.title} className="mb-5" />
+              <p className="max-w-xl text-lg leading-relaxed text-muted">{dict.contact.blurb}</p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-6 py-3.5 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
-                >
-                  <FiMail aria-hidden="true" /> {SITE.email}
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href={`mailto:${SITE.email}`} className="btn btn-primary max-w-full px-4 text-[13px] [overflow-wrap:anywhere] sm:px-5 sm:text-[15px]">
+                  <FiMail aria-hidden="true" className="shrink-0" /> {SITE.email}
                 </a>
-                <a
-                  href={SITE.cv}
-                  download
-                  className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-6 py-3.5 font-medium text-ink transition-colors hover:border-accent-2/40 hover:bg-surface-2"
-                >
+                <a href={SITE.cv} download className="btn btn-glass">
                   <FiDownload aria-hidden="true" /> {dict.contact.downloadCv}
                 </a>
               </div>
+            </div>
 
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                {SOCIALS.map((s) => (
+            <ul className="self-end">
+              {SOCIALS.map((s) => (
+                <li key={s.url} className="border-b border-line last:border-b-0">
                   <a
-                    key={s.url}
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2/60 px-4 py-2 text-sm text-muted transition-colors hover:border-accent/40 hover:text-ink"
+                    className="flex items-center gap-3 py-3 text-ink transition-colors hover:text-accent"
                   >
                     <SocialIcon name={s.icon} size={16} /> {s.label}
-                    {s.icon === 'instagram' && <span className="text-faint">{s.handle}</span>}
-                    <FiArrowUpRight size={13} aria-hidden="true" className="text-faint" />
+                    {s.icon === 'instagram' && <span className="text-sm text-muted">{s.handle}</span>}
+                    <FiArrowUpRight size={15} aria-hidden="true" className="ml-auto text-accent" />
                   </a>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>

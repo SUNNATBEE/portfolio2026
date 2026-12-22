@@ -22,7 +22,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: '#08080C',
+  themeColor: '#0E060C',
   width: 'device-width',
   initialScale: 1,
 };

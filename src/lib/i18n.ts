@@ -81,7 +81,7 @@ export type Dict = {
 const en: Dict = {
   meta: {
     title: `${SITE.name} — Aidevix Founder & AI Specialist, Tashkent`,
-    description: `${SITE.name} — ${SITE.role} and ${SITE.subRole} based in ${SITE.location}.`,
+    description: `${SITE.name} — Founder & CEO of Aidevix, AI integration and automation specialist in Tashkent. AI agents, business automation and AI training in Uzbekistan.`,
     ogLocale: 'en_US',
   },
   role: SITE.role,

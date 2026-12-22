@@ -5,45 +5,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: '#08080C',
-        surface: '#0F0F16',
-        'surface-2': '#15151F',
-        line: 'rgba(255,255,255,0.08)',
-        ink: '#E7E8EE',
-        muted: '#8A8F9A',
-        faint: '#5A5F6B',
-        accent: '#6366F1',
-        // Solid-button background: white text on #6366F1 is 4.46:1 (fails WCAG AA), on this it is 6.3:1.
-        'accent-strong': '#4F46E5',
-        'accent-2': '#22D3EE',
+        bg: '#0E060C',
+        surface: '#190C15',
+        'surface-2': '#24111D',
+        line: 'rgba(255,255,255,0.10)',
+        ink: '#FBF4F6',
+        muted: '#C9B6BF',
+        faint: '#9C8791',
+        accent: '#FF6B2C',
+        // Orange buttons carry dark text (text-bg): white on orange fails WCAG AA.
+        'accent-strong': '#FF6B2C',
+        'accent-2': '#FF5FA8',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        // Space Grotesk has no Cyrillic — fall through to Inter (which does)
-        // before system-ui so /ru headings stay in-brand.
-        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'],
+        display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+      },
+      screens: {
+        // Two-column hero: only where the screen is wide enough beside the face.
+        wide: { raw: '(min-width: 1024px) and (min-aspect-ratio: 5/4)' },
       },
       maxWidth: {
-        content: '1080px',
-      },
-      keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'grid-pan': {
-          '0%': { backgroundPosition: '0 0' },
-          '100%': { backgroundPosition: '40px 40px' },
-        },
-        blink: {
-          '0%, 49%': { opacity: '1' },
-          '50%, 100%': { opacity: '0' },
-        },
-      },
-      animation: {
-        'fade-up': 'fade-up 0.6s cubic-bezier(0.16,1,0.3,1) both',
-        blink: 'blink 1.1s steps(1) infinite',
+        content: '1160px',
       },
     },
   },

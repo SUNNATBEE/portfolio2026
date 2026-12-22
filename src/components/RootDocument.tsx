@@ -16,7 +16,8 @@ export default function RootDocument({
   const dict = getDict(locale);
 
   return (
-    <html lang={locale} className={fontVariables}>
+    // The opening script adds a class to <html> before React loads.
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body className="antialiased">
         {/* JSON-LD lives in <body> — equally valid for Google/Yandex, and body
             placement avoids hand-rolling a <head> element in a component. */}
@@ -24,7 +25,7 @@ export default function RootDocument({
         <JsonLd schemas={siteSchemas} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
         >
           {dict.skipToContent}
         </a>

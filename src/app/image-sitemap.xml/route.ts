@@ -7,6 +7,7 @@ export const dynamic = 'force-static';
 
 const IMAGES = [
   { loc: SITE.avatar, title: `${SITE.name} — ${SITE.role}`, caption: `Portrait of ${SITE.name}, ${SITE.role}` },
+  { loc: '/hero/sunnatbek-yusupov-hero.webp', title: `${SITE.name} — ${SITE.role}`, caption: `Portrait of ${SITE.name}, ${SITE.role}` },
   { loc: '/sunnatbek-yusupov-portrait-studio.jpg', title: SITE.name, caption: `Studio portrait of ${SITE.name}` },
   ...GALLERY.map((g) => ({ loc: g.src, title: SITE.name, caption: g.alt })),
 ];

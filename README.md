@@ -4,8 +4,8 @@ Personal portfolio of **Sunnatbek Yusupov** — Founder & CEO at Aidevix, Fronte
 Live at **[sunnatbekyusupov.uz](https://sunnatbekyusupov.uz)** in three languages:
 [EN](https://sunnatbekyusupov.uz) · [UZ](https://sunnatbekyusupov.uz/uz) · [RU](https://sunnatbekyusupov.uz/ru).
 
-Built with **Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS** (animations via
-CSS keyframes + IntersectionObserver — no animation library).
+Built with **Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS**. Motion uses
+CSS keyframes plus GSAP (SplitText) and Lenis, loaded after first paint (`src/lib/motion.ts`).
 Fully static (SSG), optimized for SEO, performance and accessibility.
 
 ## 🚀 Getting started
@@ -71,7 +71,7 @@ The downloadable CV (`public/Sunnatbek_Yusupov_CV.pdf`) is exported manually fro
   `Referrer-Policy`, `Permissions-Policy`) — see `next.config.mjs`.
 - Long-cache immutable headers for static assets; shorter cache for the CV PDF.
 - Fully static output, `next/font` with `display: swap`, conditional `sizes`
-  on gallery images, ~118 kB First Load JS.
+  on gallery images, ~125 kB First Load JS (+~39 kB gzipped motion code loaded later).
 - Accessibility: skip link, `aria-controls`/Escape/scroll-lock on the mobile
   menu, `aria-hidden` on decorative icons, reduced-motion support, and content
   stays visible without JavaScript (`@media (scripting: enabled)`).

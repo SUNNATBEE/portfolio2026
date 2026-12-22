@@ -12,6 +12,38 @@ const TELEGRAM = 'https://t.me/SUNNATBEE';
 // Telegram opens the chat with the message pre-filled on both mobile and desktop.
 const askLink = (text: string) => `${TELEGRAM}?text=${encodeURIComponent(text)}`;
 
+// ── /projects page ──────────────────────────────────────────────────────────
+// Descriptions are condensed from the project texts in data.ts / i18n.ts.
+
+export const PROJECTS_PATH = '/projects';
+
+export const projectsPath = (locale: Locale) => (locale === 'en' ? PROJECTS_PATH : `/${locale}${PROJECTS_PATH}`);
+export const projectsUrl = (locale: Locale) => `${localeUrl(locale)}${PROJECTS_PATH}`;
+
+export const PROJECTS_PAGE: Record<Locale, { title: string; metaTitle: string; metaDescription: string; all: string }> = {
+  en: {
+    title: 'Projects by Sunnatbek Yusupov',
+    metaTitle: 'Projects: Aidevix, AI Coach, CLI and mobile app',
+    metaDescription:
+      'Aidevix, an AI-first programming education platform in Uzbek, its Node.js/Express API, mobile app, open-source AI CLI launcher and LLM AI Coach.',
+    all: 'All projects',
+  },
+  uz: {
+    title: 'Sunnatbek Yusupov loyihalari',
+    metaTitle: 'Loyihalar: Aidevix, AI Coach, CLI va mobil ilova',
+    metaDescription:
+      "Aidevix — o'zbek tilidagi AI-first dasturlash ta'limi platformasi, uning Node.js/Express API'si, mobil ilovasi, ochiq kodli CLI va AI Coach.",
+    all: 'Barcha loyihalar',
+  },
+  ru: {
+    title: 'Проекты Суннатбека Юсупова',
+    metaTitle: 'Проекты: Aidevix, AI Coach, CLI и мобильное приложение',
+    metaDescription:
+      'Aidevix — AI-first платформа обучения программированию на узбекском: API на Node.js/Express, мобильное приложение, open-source CLI и AI Coach.',
+    all: 'Все проекты',
+  },
+};
+
 // ── Teaching section ────────────────────────────────────────────────────────
 
 export type TeachingCopy = {

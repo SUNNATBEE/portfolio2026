@@ -27,10 +27,10 @@ export default function OGImage() {
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '72px',
-          background: '#08080C',
+          background: '#0E060C',
           backgroundImage:
-            'radial-gradient(900px 500px at 85% -10%, rgba(99,102,241,0.35), transparent 60%), radial-gradient(700px 400px at 0% 20%, rgba(34,211,238,0.18), transparent 55%)',
-          color: '#E7E8EE',
+            'radial-gradient(900px 500px at 85% -10%, rgba(157,20,47,0.6), transparent 60%), radial-gradient(700px 400px at 0% 20%, rgba(195,36,127,0.4), transparent 55%)',
+          color: '#FBF4F6',
           fontFamily: 'sans-serif',
         }}
       >
@@ -42,28 +42,28 @@ export default function OGImage() {
                 width: 56,
                 height: 56,
                 borderRadius: 14,
-                border: '2px solid #6366F1',
+                border: '2px solid #FF6B2C',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: 26,
                 fontWeight: 700,
-                color: '#6366F1',
+                color: '#FF6B2C',
               }}
             >
               SY
             </div>
-            <span style={{ fontSize: 24, color: '#8A8F9A' }}>{SITE.url.replace('https://', '')}</span>
+            <span style={{ fontSize: 24, color: '#C9B6BF' }}>{SITE.url.replace('https://', '')}</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.05 }}>
               {SITE.name}
             </div>
-            <div style={{ display: 'flex', fontSize: 32, color: '#6366F1', marginTop: 10 }}>
+            <div style={{ display: 'flex', fontSize: 32, color: '#FF6B2C', marginTop: 10 }}>
               {`${SITE.role} · ${SITE.subRole}`}
             </div>
-            <div style={{ fontSize: 25, color: '#8A8F9A', marginTop: 18, maxWidth: 680 }}>
+            <div style={{ fontSize: 25, color: '#C9B6BF', marginTop: 18, maxWidth: 680 }}>
               {SITE.tagline}
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function OGImage() {
             height: 320,
             borderRadius: 28,
             padding: 4,
-            background: 'linear-gradient(135deg, #6366F1, #22D3EE)',
+            background: 'linear-gradient(135deg, #FF6B2C, #FF5FA8)',
             flexShrink: 0,
           }}
         >

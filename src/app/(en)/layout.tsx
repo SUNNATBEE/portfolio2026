@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata('en');
 
 export const viewport: Viewport = {
-  themeColor: '#08080C',
+  themeColor: '#0E060C',
   width: 'device-width',
   initialScale: 1,
 };

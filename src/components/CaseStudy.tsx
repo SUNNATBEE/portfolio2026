@@ -1,9 +1,10 @@
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
-import { LOCALES, type Locale } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
 import { CASE, CASE_DATES, casePath } from '@/lib/pages';
 import { caseStudySchemas } from '@/lib/schema';
 import Footer from './Footer';
 import JsonLd from './JsonLd';
+import PageHeader from './PageHeader';
 
 const homeHref = (locale: Locale) => (locale === 'en' ? '/' : `/${locale}`);
 
@@ -18,50 +19,25 @@ export default function CaseStudy({ locale }: { locale: Locale }) {
     <>
       <JsonLd schemas={caseStudySchemas(locale)} />
 
-      <header className="border-b border-line">
-        <nav className="wrap flex h-16 items-center justify-between gap-4" aria-label="Primary">
-          <a href={homeHref(locale)} className="font-mono text-sm font-bold tracking-tight text-ink">
-            <span className="text-accent">~/</span>sunnatbek
-          </a>
-          <div className="flex items-center gap-5">
-            <a href={`${homeHref(locale)}#contact`} className="font-mono text-[13px] text-muted hover:text-ink">
-              {c.contact}
-            </a>
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase">
-              {LOCALES.map((l, i) => (
-                <span key={l} className="inline-flex items-center gap-2">
-                  {i > 0 && <span className="text-line">/</span>}
-                  {l === locale ? (
-                    <span aria-current="true" className="text-accent">
-                      {l}
-                    </span>
-                  ) : (
-                    <a href={casePath(l)} hrefLang={l} className="text-muted transition-colors hover:text-ink">
-                      {l}
-                    </a>
-                  )}
-                </span>
-              ))}
-            </span>
-          </div>
-        </nav>
-      </header>
+      <PageHeader locale={locale} contact={c.contact} pathFor={casePath} />
 
-      <main id="main" className="py-16">
+      <main id="main" className="bg-[radial-gradient(60rem_30rem_at_90%_0%,rgba(157,20,47,0.22),transparent_70%),radial-gradient(50rem_30rem_at_0%_20%,rgba(58,42,112,0.25),transparent_70%)] py-16">
         <article className="wrap max-w-3xl">
           <a
             href={homeHref(locale)}
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
           >
             <FiArrowLeft size={13} aria-hidden="true" /> {c.back}
           </a>
 
-          <p className="eyebrow mb-3 mt-8">{c.eyebrow}</p>
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+          <div className="mb-4 mt-8">
+            <p className="eyebrow">{c.eyebrow}</p>
+          </div>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
             {c.title}
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">{c.lead}</p>
-          <p className="mt-5 font-mono text-xs text-muted">
+          <p className="mt-5 text-sm text-faint">
             {c.byline} · {c.dateLabel}: <time dateTime={CASE_DATES.published}>{CASE_DATES.published}</time>
           </p>
 
@@ -99,7 +75,7 @@ export default function CaseStudy({ locale }: { locale: Locale }) {
                     href={src.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-start gap-1.5 break-words text-accent underline-offset-4 hover:underline"
+                    className="inline-flex items-start gap-1.5 text-accent [overflow-wrap:anywhere] underline-offset-4 hover:underline"
                   >
                     {src.label} <FiArrowUpRight size={14} aria-hidden="true" className="mt-1 shrink-0" />
                   </a>
@@ -115,7 +91,7 @@ export default function CaseStudy({ locale }: { locale: Locale }) {
               href={c.cta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30"
+              className="btn btn-primary mt-5"
             >
               {c.cta.label} <FiArrowUpRight size={15} aria-hidden="true" />
             </a>
