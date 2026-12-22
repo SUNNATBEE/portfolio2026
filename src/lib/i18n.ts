@@ -80,7 +80,7 @@ export type Dict = {
 
 const en: Dict = {
   meta: {
-    title: `${SITE.name} — ${SITE.role}`,
+    title: `${SITE.name} — Aidevix Founder & AI Specialist, Tashkent`,
     description: `${SITE.name} — ${SITE.role} and ${SITE.subRole} based in ${SITE.location}.`,
     ogLocale: 'en_US',
   },
@@ -162,7 +162,7 @@ const en: Dict = {
 
 const uz: Dict = {
   meta: {
-    title: `${SITE.name} — Aidevix asoschisi va CEO'si`,
+    title: `${SITE.name} — Aidevix asoschisi, AI mutaxassisi, Toshkent`,
     description: `${SITE.name} — Aidevix asoschisi va CEO'si. O'zbekistonda biznes uchun AI integratsiya, avtomatlashtirish, AI agentlar va AI ta'limi. Toshkent.`,
     ogLocale: 'uz_UZ',
   },
@@ -416,7 +416,7 @@ const uz: Dict = {
 
 const ru: Dict = {
   meta: {
-    title: `Суннатбек Юсупов (${SITE.name}) — основатель и CEO Aidevix`,
+    title: `Суннатбек Юсупов (${SITE.name}) — ИИ-специалист, основатель Aidevix, Ташкент`,
     description: `Суннатбек Юсупов — основатель и CEO Aidevix. Внедрение ИИ, AI-интеграция, автоматизация, AI-агенты и обучение AI для бизнеса в Узбекистане. Ташкент.`,
     ogLocale: 'ru_RU',
   },
