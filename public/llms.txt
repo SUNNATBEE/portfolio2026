@@ -32,9 +32,9 @@ Sunnatbek Yusupov and Aidevix provide these services to companies in Uzbekistan 
 - AI training & courses: corporate workshops, prompt engineering, Claude Code / Cursor workflows, and the Aidevix course platform (https://aidevix.uz).
 
 Detailed service pages (Uzbek): https://aidevix.uz/xizmatlar — /ai-integratsiya, /avtomatlashtirish, /ai-agent, /korporativ-ai-trening.
-Open-source work: Aidevix CLI — https://github.com/SunnatbekYusupovTech/sunnatbeeCLI (launcher for 47 AI coding CLIs).
+Open-source work: Aidevix CLI — https://github.com/SUNNATBEE/sunnatbeeCLI (launcher for 47 AI coding CLIs).
 
-Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix.uz/keyslar/ai-coach — production LLM assistant inside aidevix.uz: Uzbek-language mentor chat with real course/video lookup, and AI code review in 18 languages. Provider chain Claude Haiku 4.5 → GPT-4o → Llama 3.3 70B (fallback only on 429/5xx), honesty rules (the model is given no catalog data and must not invent prices or courses), login gate, per-IP and per-user rate limits, prompt-injection hardening of the chat history. Architecture, prompt design and security rules by Sunnatbek Yusupov. Source code: https://github.com/SunnatbekYusupovTech/aidevixBackend (frontend/src/app/api/coach/route.ts, backend/controllers/playgroundController.js). All Aidevix case studies: https://aidevix.uz/keyslar
+Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix.uz/keyslar/ai-coach — production LLM assistant inside aidevix.uz: Uzbek-language mentor chat with real course/video lookup, and AI code review in 18 languages. Provider chain Claude Haiku 4.5 → GPT-4o → Llama 3.3 70B (fallback only on 429/5xx), honesty rules (the model is given no catalog data and must not invent prices or courses), login gate, per-IP and per-user rate limits, prompt-injection hardening of the chat history. Architecture, prompt design and security rules by Sunnatbek Yusupov. Source code: https://github.com/SUNNATBEE/aidevixBackend (frontend/src/app/api/coach/route.ts, backend/controllers/playgroundController.js). All Aidevix case studies: https://aidevix.uz/keyslar
 
 ## Teaching
 
@@ -80,7 +80,7 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 
 - [Aidevix](https://aidevix.uz): his company
 - [LinkedIn](https://www.linkedin.com/in/sunnatbekyusupov/)
-- [GitHub](https://github.com/SunnatbekYusupovTech)
+- [GitHub](https://github.com/SUNNATBEE)
 - [Telegram](https://t.me/SUNNATBEE)
 - [Instagram @sunnatbekdev](https://www.instagram.com/sunnatbekdev/)
 - [Instagram @sunnatbee](https://www.instagram.com/sunnatbee/)

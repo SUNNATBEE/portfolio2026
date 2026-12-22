@@ -190,9 +190,9 @@ export const CASE_SOURCES = {
   companyCase: 'https://aidevix.uz/keyslar/ai-coach',
   playground: 'https://aidevix.uz/playground',
   chatCode:
-    'https://github.com/SunnatbekYusupovTech/aidevixBackend/blob/main/frontend/src/app/api/coach/route.ts',
+    'https://github.com/SUNNATBEE/aidevixBackend/blob/main/frontend/src/app/api/coach/route.ts',
   reviewCode:
-    'https://github.com/SunnatbekYusupovTech/aidevixBackend/blob/main/backend/controllers/playgroundController.js',
+    'https://github.com/SUNNATBEE/aidevixBackend/blob/main/backend/controllers/playgroundController.js',
 } as const;
 
 export type CaseSection = {

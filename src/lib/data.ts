@@ -30,7 +30,7 @@ export type Social = { label: string; handle: string; url: string; icon: string;
 
 export const SOCIALS: Social[] = [
   { label: 'LinkedIn', handle: 'in/sunnatbekyusupov', url: 'https://www.linkedin.com/in/sunnatbekyusupov/', icon: 'linkedin', hero: true },
-  { label: 'GitHub', handle: 'SunnatbekYusupovTech', url: 'https://github.com/SunnatbekYusupovTech', icon: 'github', hero: true },
+  { label: 'GitHub', handle: 'SunnatbekYusupovTech', url: 'https://github.com/SUNNATBEE', icon: 'github', hero: true },
   { label: 'Instagram', handle: '@sunnatbekdev', url: 'https://www.instagram.com/sunnatbekdev/', icon: 'instagram', hero: true },
   { label: 'Instagram', handle: '@sunnatbee', url: 'https://www.instagram.com/sunnatbee/', icon: 'instagram' },
   { label: 'Instagram', handle: '@sunnat_ceoai', url: 'https://www.instagram.com/sunnat_ceoai/', icon: 'instagram' },
@@ -217,7 +217,7 @@ export const PROJECTS: Project[] = [
     description:
       'Scalable Node.js/Express API powering the Aidevix platform — auth, courses, video delivery, ranking and payments.',
     tags: ['Node.js', 'Express', 'MongoDB', 'TypeScript'],
-    href: 'https://github.com/SunnatbekYusupovTech/aidevixBackend',
+    href: 'https://github.com/SUNNATBEE/aidevixBackend',
     meta: 'Architecture · Backend',
   },
   {
@@ -225,7 +225,7 @@ export const PROJECTS: Project[] = [
     description:
       'The Aidevix mobile experience — bringing courses, the AI Coach and progress tracking to a native-feeling app.',
     tags: ['React', 'TypeScript', 'Mobile'],
-    href: 'https://github.com/SunnatbekYusupovTech/AidevixApp',
+    href: 'https://github.com/SUNNATBEE/AidevixApp',
     meta: 'Product · Mobile',
   },
   {
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
     description:
       'Open-source launcher for 47 AI coding CLIs (Claude Code, Gemini CLI, Codex and more): one command to pick, install and run any of them — built for Aidevix students.',
     tags: ['Bash', 'Zsh', 'fzf', 'Open source'],
-    href: 'https://github.com/SunnatbekYusupovTech/sunnatbeeCLI',
+    href: 'https://github.com/SUNNATBEE/sunnatbeeCLI',
     meta: 'Open source · MIT',
   },
   {
