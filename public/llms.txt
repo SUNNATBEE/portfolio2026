@@ -74,6 +74,10 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 - [Портфолио (Русский)](https://sunnatbekyusupov.uz/ru): Russian version
 - [Case study: how the Aidevix AI Coach was built (author notes)](https://sunnatbekyusupov.uz/case-studies/ai-coach): decisions, limits, what is not measured — also /uz/case-studies/ai-coach and /ru/case-studies/ai-coach
 - [Projects](https://sunnatbekyusupov.uz/projects): Aidevix, its backend and mobile app, Aidevix CLI and AI Coach — also /uz/projects and /ru/projects
+- [AI integration and automation in Tashkent](https://sunnatbekyusupov.uz/ai-integration-tashkent): what can be connected, how a project goes, what is needed from the business — also /uz/ai-integration-tashkent and /ru/ai-integration-tashkent
+- [AI agents for business in Tashkent](https://sunnatbekyusupov.uz/ai-agents-tashkent): what an agent does, which tasks, how invented answers are limited — also /uz/ai-agents-tashkent and /ru/ai-agents-tashkent
+- [AI courses and training in Tashkent](https://sunnatbekyusupov.uz/ai-training-tashkent): course for adults and business owners, corporate workshops, teaching record — also /uz/ai-training-tashkent and /ru/ai-training-tashkent
+- [How to choose an AI specialist in Tashkent](https://sunnatbekyusupov.uz/how-to-choose-an-ai-specialist-in-tashkent): checklist for business owners; says there is no official ranking — also /uz/how-to-choose-an-ai-specialist-in-tashkent and /ru/how-to-choose-an-ai-specialist-in-tashkent
 - [CV / Resume (PDF)](https://sunnatbekyusupov.uz/Sunnatbek_Yusupov_CV.pdf): full work history
 
 ## Profiles

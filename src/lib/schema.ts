@@ -1,3 +1,4 @@
+import { ANSWER_DATES, ANSWERS, answerUrl, type AnswerSlug } from './answers';
 import { AIDEVIX, CEO_AI, PROJECTS, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
 import { CASE, CASE_DATES, CASE_SOURCES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
@@ -289,6 +290,66 @@ export function projectsSchemas(locale: Locale) {
         { '@type': 'ListItem', position: 1, name: SITE.name, item: localeUrl(locale) },
         { '@type': 'ListItem', position: 2, name: dict.projects.title, item: url },
       ],
+    },
+  ];
+}
+
+// Answer pages: the service the page is about, the page itself, breadcrumbs and
+// the FAQ exactly as it is visible (AnswerPage.tsx renders the same strings).
+export function answerSchemas(slug: AnswerSlug, locale: Locale) {
+  const copy = ANSWERS[slug][locale];
+  const url = answerUrl(slug, locale);
+  const person = { '@id': `${SITE.url}/#person` };
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: copy.serviceName,
+      serviceType: copy.serviceName,
+      description: copy.metaDescription,
+      url,
+      provider: person,
+      areaServed: [
+        { '@type': 'City', name: 'Tashkent' },
+        { '@type': 'Country', name: 'Uzbekistan' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.h1,
+      description: copy.metaDescription,
+      inLanguage: locale,
+      datePublished: ANSWER_DATES.published,
+      dateModified: ANSWER_DATES.modified,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: person,
+      mainEntity: { '@id': `${url}#service` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: localeUrl(locale) },
+        { '@type': 'ListItem', position: 2, name: copy.h1, item: url },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: locale,
+      mainEntity: copy.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
   ];
 }

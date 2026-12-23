@@ -1,5 +1,6 @@
 import { SITE, SOCIALS } from '@/lib/data';
 import { getDict, type Locale } from '@/lib/i18n';
+import { ANSWER_SLUGS, ANSWER_UI, answerPath, ANSWERS } from '@/lib/answers';
 
 export default function Footer({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
@@ -54,7 +55,20 @@ export default function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="wrap mt-12 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-faint sm:flex-row">
+      <nav aria-label={ANSWER_UI[locale].footerHeading} className="wrap mt-10">
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <li className="text-xs font-semibold uppercase tracking-widest text-ink">{ANSWER_UI[locale].footerHeading}</li>
+          {ANSWER_SLUGS.map((slug) => (
+            <li key={slug}>
+              <a href={answerPath(slug, locale)} className={link}>
+                {ANSWERS[slug][locale].footerLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="wrap mt-8 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-faint sm:flex-row">
         <p>
           © {new Date().getFullYear()} {SITE.name}. {dict.footer.built}
         </p>

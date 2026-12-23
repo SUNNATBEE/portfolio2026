@@ -1,3 +1,4 @@
+import { ANSWERS, answerUrl, type AnswerSlug } from './answers';
 import type { Metadata } from 'next';
 import { SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
@@ -154,6 +155,40 @@ export function buildCaseMetadata(locale: Locale): Metadata {
       publishedTime: CASE_DATES.published,
       modifiedTime: CASE_DATES.modified,
       authors: [SITE.url],
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [image],
+    },
+  };
+}
+
+// Metadata for the answer pages. The title is absolute: each one is written to
+// stay under 60 characters, so the layout's name suffix is not appended.
+export function buildAnswerMetadata(slug: AnswerSlug, locale: Locale): Metadata {
+  const base = buildMetadata(locale);
+  const copy = ANSWERS[slug][locale];
+  const url = answerUrl(slug, locale);
+  const languages: Record<string, string> = { 'x-default': answerUrl(slug, 'en') };
+  for (const l of LOCALES) languages[l] = answerUrl(slug, l);
+  const image = { ...SHARE_IMAGE, alt: copy.metaTitle };
+
+  return {
+    ...base,
+    title: { absolute: copy.metaTitle },
+    description: copy.metaDescription,
+    keywords: undefined,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: SITE.name,
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      locale: getDict(locale).meta.ogLocale,
       images: [image],
     },
     twitter: {

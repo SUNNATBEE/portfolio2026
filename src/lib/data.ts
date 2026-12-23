@@ -30,7 +30,7 @@ export type Social = { label: string; handle: string; url: string; icon: string;
 
 export const SOCIALS: Social[] = [
   { label: 'LinkedIn', handle: 'in/sunnatbekyusupov', url: 'https://www.linkedin.com/in/sunnatbekyusupov/', icon: 'linkedin', hero: true },
-  { label: 'GitHub', handle: 'SunnatbekYusupovTech', url: 'https://github.com/SUNNATBEE', icon: 'github', hero: true },
+  { label: 'GitHub', handle: 'SUNNATBEE', url: 'https://github.com/SUNNATBEE', icon: 'github', hero: true },
   { label: 'Instagram', handle: '@sunnatbekdev', url: 'https://www.instagram.com/sunnatbekdev/', icon: 'instagram', hero: true },
   { label: 'Instagram', handle: '@sunnatbee', url: 'https://www.instagram.com/sunnatbee/', icon: 'instagram' },
   { label: 'Instagram', handle: '@sunnat_ceoai', url: 'https://www.instagram.com/sunnat_ceoai/', icon: 'instagram' },
