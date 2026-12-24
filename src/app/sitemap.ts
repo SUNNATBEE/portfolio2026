@@ -3,6 +3,7 @@ import { SITE } from '@/lib/data';
 import { LOCALES } from '@/lib/i18n';
 import { answerDates, ANSWER_SLUGS, answerUrl } from '@/lib/answers';
 import { CASE_DATES, caseUrl, projectsUrl } from '@/lib/pages';
+import { PRIVACY_UPDATED, privacyUrl } from '@/lib/privacy';
 
 // hreflang alternates for every locale variant of the home page. URLs match the
 // HTML hreflang set and each page's canonical (en/x-default are slash-free).
@@ -71,6 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: answerLanguages },
       }));
     }),
+    ...LOCALES.map((l) => ({
+      url: privacyUrl(l),
+      lastModified: new Date(PRIVACY_UPDATED),
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+      alternates: { languages: { en: privacyUrl('en'), uz: privacyUrl('uz'), ru: privacyUrl('ru'), 'x-default': privacyUrl('en') } },
+    })),
     // The CV PDF is indexable content — Google surfaces PDFs in name searches.
     {
       url: `${SITE.url}${SITE.cv}`,

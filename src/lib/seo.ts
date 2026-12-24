@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
 import { CASE, CASE_DATES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
+import { PRIVACY, privacyUrl } from './privacy';
 
 // hreflang map rendered on every page — all variants point at each other and
 // x-default falls back to the English root. URLs are byte-identical to each
@@ -228,6 +229,39 @@ export function buildProjectsMetadata(locale: Locale): Metadata {
       card: 'summary_large_image',
       title: copy.metaTitle,
       description: copy.metaDescription,
+      images: [image],
+    },
+  };
+}
+
+// Metadata for /privacy.
+export function buildPrivacyMetadata(locale: Locale): Metadata {
+  const base = buildMetadata(locale);
+  const copy = PRIVACY[locale];
+  const url = privacyUrl(locale);
+  const languages: Record<string, string> = { 'x-default': privacyUrl('en') };
+  for (const l of LOCALES) languages[l] = privacyUrl(l);
+  const image = { ...SHARE_IMAGE, alt: copy.title };
+
+  return {
+    ...base,
+    title: { absolute: copy.title },
+    description: copy.description,
+    keywords: undefined,
+    alternates: { canonical: url, languages },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: SITE.name,
+      title: copy.title,
+      description: copy.description,
+      locale: getDict(locale).meta.ogLocale,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: copy.title,
+      description: copy.description,
       images: [image],
     },
   };

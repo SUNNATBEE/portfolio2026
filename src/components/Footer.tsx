@@ -1,6 +1,7 @@
 import { SITE, SOCIALS } from '@/lib/data';
 import { getDict, type Locale } from '@/lib/i18n';
 import { ANSWER_SLUGS, ANSWER_UI, answerPath, ANSWERS } from '@/lib/answers';
+import { PRIVACY, privacyPath } from '@/lib/privacy';
 
 export default function Footer({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
@@ -72,6 +73,9 @@ export default function Footer({ locale }: { locale: Locale }) {
         <p>
           © {new Date().getFullYear()} {SITE.name}. {dict.footer.built}
         </p>
+        <a href={privacyPath(locale)} className="transition-colors hover:text-accent">
+          {PRIVACY[locale].label}
+        </a>
         <p>
           {dict.footer.credit} {SITE.firstName}
         </p>
