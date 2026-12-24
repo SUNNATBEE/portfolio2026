@@ -12,12 +12,22 @@ export const ANSWER_SLUGS = [
   'ai-agents-tashkent',
   'ai-training-tashkent',
   'how-to-choose-an-ai-specialist-in-tashkent',
+  'what-is-an-ai-specialist',
+  'what-is-a-project-manager',
 ] as const;
 
 export type AnswerSlug = (typeof ANSWER_SLUGS)[number];
 
 // Real content dates (sitemap lastmod, WebPage schema).
 export const ANSWER_DATES = { published: '2026-12-23', modified: '2026-12-23' };
+
+// Explainers: articles about a profession, not a service (Article schema instead of Service).
+export const EXPLAINERS: Partial<Record<AnswerSlug, { published: string; modified: string }>> = {
+  'what-is-an-ai-specialist': { published: '2026-12-24', modified: '2026-12-24' },
+  'what-is-a-project-manager': { published: '2026-12-24', modified: '2026-12-24' },
+};
+
+export const answerDates = (slug: AnswerSlug) => EXPLAINERS[slug] ?? ANSWER_DATES;
 
 export const answerPath = (slug: AnswerSlug, locale: Locale) => (locale === 'en' ? `/${slug}` : `/${locale}/${slug}`);
 export const answerUrl = (slug: AnswerSlug, locale: Locale) => `${localeUrl(locale)}/${slug}`;
@@ -45,8 +55,8 @@ export type Answer = {
   cta: string;
   message: string;
   sections: AnswerSection[];
-  projects: { heading: string; items: { name: string; text: string; links: Link[] }[] };
-  tools: { heading: string; items: string[] };
+  projects?: { heading: string; items: { name: string; text: string; links: Link[] }[] };
+  tools?: { heading: string; items: string[] };
   faq: { q: string; a: string }[];
 };
 
@@ -949,6 +959,142 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         { q: 'Нужен ли сначала пилот?', a: 'Да, на одном процессе. Выяснить на этом этапе, что данные не готовы, выйдет дешевле.' },
         { q: 'Что должно насторожить в предложении?', a: 'Обещание, что модель никогда не ошибётся, отсутствие слов о ежемесячных расходах и аккаунты, которые остаются у подрядчика.' },
         { q: 'Нужна компания или один специалист?', a: 'Зависит от объёма задачи и от того, кто будет сопровождать её потом. Спросите, кто заменит этого человека в его отсутствие.' },
+      ],
+    },
+  },
+  'what-is-an-ai-specialist': {
+    en: {
+      metaTitle: "What is an AI specialist and what do they do?",
+      metaDescription: "What an AI specialist does, which directions exist, what you need to know and how to start from zero. By Sunnatbek Yusupov, Tashkent.",
+      footerLabel: "What is an AI specialist",
+      h1: "What is an AI specialist?",
+      serviceName: "AI specialist",
+      lead: "An AI specialist builds AI models or connects them to real work. I am Sunnatbek Yusupov, an AI integration specialist in Tashkent and the founder of Aidevix. Below are the directions in this profession and an order for starting from zero.",
+      cta: "Ask a question",
+      message: "Hello! I have a question about the AI specialist profession.",
+      sections: [
+        { question: "Which directions are there?", answer: "Four common ones. I work in the first.", list: ["AI integration specialist: connects ready models to websites, CRMs and Telegram bots.", "ML engineer: trains models and puts them into production.", "Data scientist: analyses data and builds prediction models.", "AI trainer: teaches people to work with AI tools."] },
+        { question: "What does an AI integration specialist do during the day?", answer: "Most of the work is around the model, not inside it.", list: ["Finds the process that needs AI, and sometimes says it is not needed.", "Connects the model to company data.", "Checks the answers and reduces mistakes.", "Defines which actions wait for a person's approval."] },
+        { question: "What do you need to know?", answer: "Start from the top of this list:", ordered: true, list: ["One programming language: Python or JavaScript.", "Working with APIs and database basics.", "Writing prompts and checking answers.", "RAG and AI agents: how a model uses company data.", "Security: keys, access rights, personal data."], more: "To become an ML engineer you will also need mathematics and statistics." },
+        { question: "How do you start from zero?", answer: "Learn the basics of programming, then build one small useful thing, such as an assistant that answers questions about a single document. Publish the code and write down what it cannot do: that shows more than a certificate alone. My open example is the AI Coach case study.", links: [{ label: "AI Coach case study", href: casePath('en') }] },
+        { question: "What if you need a specialist?", answer: "If you are looking for someone for your company, read the checklist.", links: [{ label: "How to choose an AI specialist", href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'en') }] },
+      ],
+      faq: [
+        { q: "Can you be an AI specialist without programming?", a: "You do not need programming to use AI tools at work. You need it to build systems." },
+        { q: "How much does an AI specialist earn?", a: "I do not know of verified statistics, so I give no figure. Compare open vacancies." },
+        { q: "Do you teach a course?", a: "Yes, an offline professional AI course for adults, in Uzbek. The price is not announced yet. Telegram: @SUNNATBEE." },
+      ],
+    },
+    uz: {
+      metaTitle: "Sun'iy intellekt mutaxassisi kim va u nima qiladi?",
+      metaDescription: "Sun'iy intellekt mutaxassisi nima ish qiladi, qanday yo'nalishlar bor, nimalarni bilish kerak va noldan qanday boshlash mumkin.",
+      footerLabel: "Sun'iy intellekt mutaxassisi kim",
+      h1: "Sun'iy intellekt mutaxassisi kim?",
+      serviceName: "Sun'iy intellekt mutaxassisi",
+      lead: "Sun'iy intellekt mutaxassisi AI modellarini yaratadi yoki ularni haqiqiy ishga ulaydi. Men Sunnatbek Yusupov, Toshkentdagi AI integratsiya mutaxassisi va Aidevix asoschisiman. Quyida bu kasbning yo'nalishlari va noldan boshlash tartibini yozdim.",
+      cta: "Savol berish",
+      message: "Salom! Sun'iy intellekt mutaxassisi kasbi haqida savolim bor.",
+      sections: [
+        { question: "Qanday yo'nalishlar bor?", answer: "Ko'p uchraydigani to'rtta. Men birinchisida ishlayman.", list: ["AI integratsiya mutaxassisi: tayyor modellarni sayt, CRM va Telegram botga ulaydi.", "ML muhandis: modelni o'qitadi va ishga tushiradi.", "Data scientist: ma'lumotni tahlil qiladi va bashorat modellarini quradi.", "AI trener: odamlarga AI vositalari bilan ishlashni o'rgatadi."] },
+        { question: "AI integratsiya mutaxassisi kun davomida nima qiladi?", answer: "Ishning ko'p qismi modelning ichida emas, atrofida bo'ladi.", list: ["Qaysi jarayonga AI kerakligini aniqlaydi, ba'zan kerak emasligini ham aytadi.", "Modelni kompaniya ma'lumotlariga ulaydi.", "Javoblarni tekshiradi va xatolarni kamaytiradi.", "Qaysi amal inson tasdig'ini kutishini belgilaydi."] },
+        { question: "Nimalarni bilish kerak?", answer: "Ro'yxatning boshidan boshlang:", ordered: true, list: ["Bitta dasturlash tili: Python yoki JavaScript.", "API bilan ishlash va ma'lumotlar bazasi asoslari.", "Prompt yozish va javobni tekshirish.", "RAG va AI agentlar: model kompaniya ma'lumotidan qanday foydalanadi.", "Xavfsizlik: kalitlar, kirish huquqlari, shaxsiy ma'lumotlar."], more: "ML muhandis bo'lmoqchi bo'lsangiz, matematika va statistika ham kerak bo'ladi." },
+        { question: "Noldan qanday boshlash mumkin?", answer: "Dasturlash asosini o'rganing, keyin bitta kichik foydali narsa quring. Masalan, bitta hujjat bo'yicha savolga javob beradigan yordamchi. Kodini va nimani qila olmasligini ochiq yozib qo'ying: bu quruq sertifikatdan ko'proq narsani ko'rsatadi. Mening ochiq misolim: AI Coach keysi.", links: [{ label: "AI Coach keysi", href: casePath('uz') }] },
+        { question: "Sizga mutaxassis kerak bo'lsa-chi?", answer: "Kompaniyangizga odam izlayotgan bo'lsangiz, tekshirish ro'yxatini o'qing.", links: [{ label: "AI mutaxassisini qanday tanlash kerak", href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'uz') }] },
+      ],
+      faq: [
+        { q: "Dasturlashsiz AI mutaxassisi bo'lsa bo'ladimi?", a: "AI vositalaridan ishda foydalanish uchun dasturlash shart emas. Tizim qurish uchun kerak." },
+        { q: "AI mutaxassisi qancha maosh oladi?", a: "Men tekshirilgan statistikani bilmayman, shuning uchun raqam yozmayman. Ochiq vakansiyalarni solishtiring." },
+        { q: "Sizda kurs bormi?", a: "Ha, kattalar uchun oflayn professional AI kursi, o'zbek tilida. Narxi hali e'lon qilinmagan. Telegram: @SUNNATBEE." },
+      ],
+    },
+    ru: {
+      metaTitle: "Кто такой специалист по ИИ и чем он занимается",
+      metaDescription: "Чем занимается специалист по искусственному интеллекту, какие есть направления, что нужно знать и как начать с нуля. Суннатбек Юсупов, Ташкент.",
+      footerLabel: "Кто такой специалист по ИИ",
+      h1: "Кто такой специалист по ИИ",
+      serviceName: "Специалист по ИИ",
+      lead: "Специалист по ИИ создаёт модели или подключает их к реальной работе. Я Суннатбек Юсупов (Sunnatbek Yusupov), специалист по AI-интеграции в Ташкенте и основатель Aidevix. Ниже направления этой профессии и порядок, в котором можно начать с нуля.",
+      cta: "Задать вопрос",
+      message: "Здравствуйте! У меня вопрос о профессии специалиста по ИИ.",
+      sections: [
+        { question: "Какие есть направления?", answer: "Чаще всего встречаются четыре. Я работаю в первом.", list: ["Специалист по AI-интеграции: подключает готовые модели к сайту, CRM и Telegram-боту.", "ML-инженер: обучает модели и запускает их в работу.", "Data scientist: анализирует данные и строит модели прогнозов.", "AI-тренер: учит людей работать с инструментами ИИ."] },
+        { question: "Что специалист по AI-интеграции делает в течение дня?", answer: "Большая часть работы идёт вокруг модели, а не внутри неё.", list: ["Находит процесс, где нужен ИИ, а иногда говорит, что он не нужен.", "Подключает модель к данным компании.", "Проверяет ответы и сокращает ошибки.", "Определяет, какие действия ждут подтверждения человека."] },
+        { question: "Что нужно знать?", answer: "Начинайте с начала списка:", ordered: true, list: ["Один язык программирования: Python или JavaScript.", "Работа с API и основы баз данных.", "Составление промптов и проверка ответов.", "RAG и ИИ-агенты: как модель использует данные компании.", "Безопасность: ключи, права доступа, персональные данные."], more: "Чтобы стать ML-инженером, понадобятся ещё математика и статистика." },
+        { question: "Как начать с нуля?", answer: "Изучите основы программирования, затем соберите одну небольшую полезную вещь, например помощника, который отвечает на вопросы по одному документу. Опубликуйте код и напишите, чего он не умеет: это показывает больше, чем один сертификат. Мой открытый пример — кейс AI Coach.", links: [{ label: "Кейс AI Coach", href: casePath('ru') }] },
+        { question: "А если специалист нужен вам?", answer: "Если вы ищете человека в компанию, прочитайте чек-лист.", links: [{ label: "Как выбрать специалиста по ИИ", href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'ru') }] },
+      ],
+      faq: [
+        { q: "Можно ли стать специалистом по ИИ без программирования?", a: "Чтобы пользоваться инструментами ИИ в работе, программировать не обязательно. Чтобы строить системы, нужно." },
+        { q: "Сколько зарабатывает специалист по ИИ?", a: "Проверенной статистики я не знаю, поэтому цифру не называю. Сравните открытые вакансии." },
+        { q: "Есть ли у вас курс?", a: "Да, офлайн-курс по ИИ для взрослых, на узбекском языке. Цена пока не объявлена. Telegram: @SUNNATBEE." },
+      ],
+    },
+  },
+  'what-is-a-project-manager': {
+    en: {
+      metaTitle: "What is a project manager and what do they do?",
+      metaDescription: "Who a project manager is, their duties, how they differ from a product manager, the skills they need and how to start in IT without experience.",
+      footerLabel: "What is a project manager",
+      h1: "What is a project manager?",
+      serviceName: "Project manager",
+      lead: "A project manager is responsible for finishing work within the agreed time, budget and quality. They split the tasks and keep the team and the client on the same page. I am Sunnatbek Yusupov, Project Manager and AI Specialist at CEO AI, and I head the IT department at Turkish Baby and Adamari.",
+      cta: "Ask a question",
+      message: "Hello! I have a question about project management.",
+      sections: [
+        { question: "What are a project manager's duties?", answer: "Six tasks come up in almost every project:", list: ["Writing down what the client expects.", "Splitting the work into stages and tasks.", "Giving each task an owner and a deadline.", "Spotting risks early and telling management.", "Recording changes: what was added and how it affects the deadline.", "Handing over the result and getting it accepted."] },
+        { question: "How does a project manager differ from a product manager?", answer: "A product manager decides what to build and why. A project manager organises who builds it, when and in what order. In a small team one person may do both." },
+        { question: "What skills do you need?", answer: "Mostly communication and order:", list: ["Writing clearly and speaking briefly.", "Estimating deadlines realistically.", "Settling disagreements openly.", "Working with a task board and a spreadsheet.", "In IT: understanding what a website, an API and testing are. Writing code is not required, but it helps."] },
+        { question: "What is different about AI projects?", answer: "An AI answer does not come out the same every time, so agree in advance what “done” means. Write down three things before the start:", list: ["Which questions you will test it with.", "Which mistakes are not acceptable.", "Which actions a person approves."] },
+        { question: "How do you start without experience?", answer: "Run something small as a project: an event, a website or a renovation. Write down the goal, tasks, deadline and final result. That document is what you show at an interview." },
+      ],
+      faq: [
+        { q: "Does a project manager need to know programming?", a: "No. In IT, knowing the basic concepts makes it easier to talk to the team." },
+        { q: "Do you need a certificate?", a: "It depends on the employer. Read the requirements in the vacancy." },
+        { q: "Is a project manager the team's boss?", a: "Not always. They organise the work, while the direct manager of the employees may be someone else." },
+      ],
+    },
+    uz: {
+      metaTitle: "Loyiha menejeri kim va uning vazifalari nima?",
+      metaDescription: "Loyiha menejeri kim, vazifalari, product manager'dan farqi, kerakli ko'nikmalar va IT sohasida tajribasiz qanday boshlash mumkin.",
+      footerLabel: "Loyiha menejeri kim",
+      h1: "Loyiha menejeri kim?",
+      serviceName: "Loyiha menejeri",
+      lead: "Loyiha menejeri ishning kelishilgan muddat, byudjet va sifatda tugashi uchun javob beradi. U vazifalarni bo'ladi, jamoa va buyurtmachini bir xil tushunchaga keltiradi. Men Sunnatbek Yusupov, CEO AI'da loyiha menejeri va AI mutaxassisiman, Turkish Baby va Adamari'da IT bo'limini boshqaraman.",
+      cta: "Savol berish",
+      message: "Salom! Loyiha boshqaruvi haqida savolim bor.",
+      sections: [
+        { question: "Loyiha menejerining vazifalari qanday?", answer: "Deyarli har bir loyihada oltita ish uchraydi:", list: ["Buyurtmachi nimani kutayotganini yozma aniqlash.", "Ishni bosqich va vazifalarga bo'lish.", "Har bir vazifaga mas'ul va muddat belgilash.", "Xavflarni oldindan ko'rib, rahbarga aytish.", "O'zgarishlarni yozib borish: nima qo'shildi va muddatga qanday ta'sir qildi.", "Natijani topshirish va qabul qildirish."] },
+        { question: "Loyiha menejeri va product manager: farqi nimada?", answer: "Product manager nima qurish kerakligini va nima uchunligini hal qiladi. Loyiha menejeri uni kim, qachon va qanday tartibda qurishini tashkil qiladi. Kichik jamoada ikkalasini bir kishi bajarishi mumkin." },
+        { question: "Qanday ko'nikmalar kerak?", answer: "Asosan muloqot va tartib:", list: ["Aniq yozish va qisqa gapirish.", "Muddatni real baholash.", "Kelishmovchilikni ochiq hal qilish.", "Vazifalar taxtasi va jadval bilan ishlash.", "IT loyihada: sayt, API va test nima ekanini tushunish. Kod yozish shart emas, lekin yordam beradi."] },
+        { question: "AI loyihalarida nimasi boshqacha?", answer: "AI javobi har safar bir xil chiqmaydi, shuning uchun «tayyor» degani nima ekanini oldindan kelishish kerak. Boshlashdan oldin uchta narsani yozib qo'ying:", list: ["Qaysi savollarda tekshiriladi.", "Qaysi xato qabul qilinmaydi.", "Qaysi amalni inson tasdiqlaydi."] },
+        { question: "Tajribasiz qanday boshlash mumkin?", answer: "Kichik ishni loyiha sifatida yuriting: tadbir, sayt yoki ta'mir. Maqsad, vazifalar, muddat va yakuniy natijani yozing. Suhbatda aynan shu hujjatni ko'rsatasiz." },
+      ],
+      faq: [
+        { q: "Loyiha menejeri dasturlashni bilishi kerakmi?", a: "Shart emas. IT'da asosiy tushunchalarni bilsangiz, jamoa bilan gaplashish osonlashadi." },
+        { q: "Sertifikat kerakmi?", a: "Bu ish beruvchiga bog'liq. Vakansiya talablarini o'qing." },
+        { q: "Loyiha menejeri jamoa rahbarimi?", a: "Har doim emas. U ishni tashkil qiladi, xodimlarning bevosita rahbari boshqa odam bo'lishi mumkin." },
+      ],
+    },
+    ru: {
+      metaTitle: "Кто такой проджект-менеджер и чем он занимается",
+      metaDescription: "Кто такой менеджер проекта, его обязанности, отличие от продакт-менеджера, нужные навыки и как начать в IT без опыта.",
+      footerLabel: "Кто такой менеджер проекта",
+      h1: "Кто такой менеджер проекта",
+      serviceName: "Менеджер проекта",
+      lead: "Менеджер проекта отвечает за то, чтобы работа закончилась в согласованный срок, бюджет и с нужным качеством. Он делит задачи и следит, чтобы команда и заказчик понимали их одинаково. Я Суннатбек Юсупов (Sunnatbek Yusupov), Project Manager и ИИ-специалист в CEO AI, руковожу IT-отделом Turkish Baby и Adamari.",
+      cta: "Задать вопрос",
+      message: "Здравствуйте! У меня вопрос об управлении проектами.",
+      sections: [
+        { question: "Какие обязанности у менеджера проекта?", answer: "Почти в каждом проекте встречаются шесть задач:", list: ["Письменно зафиксировать, чего ждёт заказчик.", "Разбить работу на этапы и задачи.", "Назначить каждой задаче ответственного и срок.", "Заранее увидеть риски и сказать о них руководству.", "Записывать изменения: что добавили и как это сдвинуло срок.", "Сдать результат и добиться приёмки."] },
+        { question: "Чем менеджер проекта отличается от продакт-менеджера?", answer: "Продакт-менеджер решает, что строить и зачем. Менеджер проекта организует, кто, когда и в каком порядке это строит. В небольшой команде обе роли может совмещать один человек." },
+        { question: "Какие навыки нужны?", answer: "В основном общение и порядок:", list: ["Ясно писать и коротко говорить.", "Реалистично оценивать сроки.", "Открыто решать разногласия.", "Работать с доской задач и таблицей.", "В IT: понимать, что такое сайт, API и тестирование. Писать код не обязательно, но это помогает."] },
+        { question: "Что по-другому в проектах с ИИ?", answer: "Ответ ИИ не всегда выходит одинаковым, поэтому заранее договоритесь, что значит «готово». До старта запишите три вещи:", list: ["На каких вопросах проверяем.", "Какие ошибки недопустимы.", "Какие действия подтверждает человек."] },
+        { question: "Как начать без опыта?", answer: "Проведите небольшое дело как проект: мероприятие, сайт или ремонт. Запишите цель, задачи, срок и итог. Этот документ вы и покажете на собеседовании." },
+      ],
+      faq: [
+        { q: "Нужно ли менеджеру проекта уметь программировать?", a: "Не обязательно. В IT знание основных понятий упрощает разговор с командой." },
+        { q: "Нужен ли сертификат?", a: "Зависит от работодателя. Читайте требования в вакансии." },
+        { q: "Менеджер проекта — это начальник команды?", a: "Не всегда. Он организует работу, а прямым руководителем сотрудников может быть другой человек." },
       ],
     },
   },

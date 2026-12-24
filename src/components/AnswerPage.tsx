@@ -1,7 +1,7 @@
 import { FiArrowRight, FiArrowUpRight, FiMail, FiSend } from 'react-icons/fi';
 import { SITE, SOCIALS } from '@/lib/data';
 import { getDict, type Locale } from '@/lib/i18n';
-import { ANSWER_DATES, ANSWER_SLUGS, ANSWER_UI, ANSWERS, answerPath, type AnswerSlug } from '@/lib/answers';
+import { answerDates, ANSWER_SLUGS, ANSWER_UI, ANSWERS, answerPath, type AnswerSlug } from '@/lib/answers';
 import { answerSchemas } from '@/lib/schema';
 import Footer from './Footer';
 import JsonLd from './JsonLd';
@@ -15,6 +15,7 @@ export default function AnswerPage({ slug, locale }: { slug: AnswerSlug; locale:
   const dict = getDict(locale);
   const ui = ANSWER_UI[locale];
   const copy = ANSWERS[slug][locale];
+  const { modified } = answerDates(slug);
   const home = locale === 'en' ? '/' : `/${locale}`;
   const contact = dict.nav[dict.nav.length - 1].label;
   const split = copy.h1.lastIndexOf(' ');
@@ -95,6 +96,7 @@ export default function AnswerPage({ slug, locale }: { slug: AnswerSlug; locale:
                 );
               })}
 
+              {copy.projects && (
               <section>
                 <h2 className={heading}>{copy.projects.heading}</h2>
                 <div className="mt-6 space-y-4">
@@ -117,7 +119,9 @@ export default function AnswerPage({ slug, locale }: { slug: AnswerSlug; locale:
                   ))}
                 </div>
               </section>
+              )}
 
+              {copy.tools && (
               <section>
                 <h2 className={heading}>{copy.tools.heading}</h2>
                 <ul className="mt-5 flex flex-wrap gap-2">
@@ -128,6 +132,7 @@ export default function AnswerPage({ slug, locale }: { slug: AnswerSlug; locale:
                   ))}
                 </ul>
               </section>
+              )}
 
               <section id="faq">
                 <h2 className={heading}>{ui.faqHeading}</h2>
@@ -173,7 +178,7 @@ export default function AnswerPage({ slug, locale }: { slug: AnswerSlug; locale:
               </nav>
 
               <p className="text-sm text-faint">
-                {ui.updated}: <time dateTime={ANSWER_DATES.modified}>{ANSWER_DATES.modified}</time>
+                {ui.updated}: <time dateTime={modified}>{modified}</time>
               </p>
             </div>
           </div>

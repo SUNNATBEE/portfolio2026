@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/data';
 import { LOCALES } from '@/lib/i18n';
-import { ANSWER_DATES, ANSWER_SLUGS, answerUrl } from '@/lib/answers';
+import { answerDates, ANSWER_SLUGS, answerUrl } from '@/lib/answers';
 import { CASE_DATES, caseUrl, projectsUrl } from '@/lib/pages';
 
 // hreflang alternates for every locale variant of the home page. URLs match the
@@ -65,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       for (const l of LOCALES) answerLanguages[l] = answerUrl(slug, l);
       return LOCALES.map((l) => ({
         url: answerUrl(slug, l),
-        lastModified: new Date(ANSWER_DATES.modified),
+        lastModified: new Date(answerDates(slug).modified),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
         alternates: { languages: answerLanguages },

@@ -1,4 +1,4 @@
-import { ANSWER_DATES, ANSWERS, answerUrl, type AnswerSlug } from './answers';
+import { answerDates, ANSWERS, answerUrl, EXPLAINERS, type AnswerSlug } from './answers';
 import { AIDEVIX, CEO_AI, PROJECTS, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
 import { CASE, CASE_DATES, CASE_SOURCES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
@@ -301,11 +301,26 @@ export function answerSchemas(slug: AnswerSlug, locale: Locale) {
   const url = answerUrl(slug, locale);
   const person = { '@id': `${SITE.url}/#person` };
 
+  const dates = answerDates(slug);
+  const main = EXPLAINERS[slug] ? `${url}#article` : `${url}#service`;
+
   return [
-    {
+    EXPLAINERS[slug] ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      '@id': main,
+      headline: copy.h1,
+      description: copy.metaDescription,
+      inLanguage: locale,
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      author: person,
+      publisher: person,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+    } : {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': `${url}#service`,
+      '@id': main,
       name: copy.serviceName,
       serviceType: copy.serviceName,
       description: copy.metaDescription,
@@ -324,11 +339,11 @@ export function answerSchemas(slug: AnswerSlug, locale: Locale) {
       name: copy.h1,
       description: copy.metaDescription,
       inLanguage: locale,
-      datePublished: ANSWER_DATES.published,
-      dateModified: ANSWER_DATES.modified,
+      datePublished: dates.published,
+      dateModified: dates.modified,
       isPartOf: { '@id': `${SITE.url}/#website` },
       about: person,
-      mainEntity: { '@id': `${url}#service` },
+      mainEntity: { '@id': main },
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },
     {
