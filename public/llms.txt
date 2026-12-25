@@ -2,7 +2,7 @@
 
 > Sunnatbek Yusupov (Cyrillic: Суннатбек Юсупов) is an AI Integration & Automation Specialist, Frontend Engineer and the Founder & CEO of Aidevix — an AI company in Tashkent, Uzbekistan that implements AI for businesses (AI integration, business process automation, AI agents, corporate AI training) and runs an AI-first programming education platform in the Uzbek language.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Quick facts
 
@@ -77,9 +77,11 @@ Case study (verifiable, with source links): Aidevix AI Coach — https://aidevix
 - [AI integration and automation in Tashkent](https://sunnatbekyusupov.uz/ai-integration-tashkent): what can be connected, how a project goes, what is needed from the business — also /uz/ai-integration-tashkent and /ru/ai-integration-tashkent
 - [AI agents for business in Tashkent](https://sunnatbekyusupov.uz/ai-agents-tashkent): what an agent does, which tasks, how invented answers are limited — also /uz/ai-agents-tashkent and /ru/ai-agents-tashkent
 - [AI courses and training in Tashkent](https://sunnatbekyusupov.uz/ai-training-tashkent): course for adults and business owners, corporate workshops, teaching record — also /uz/ai-training-tashkent and /ru/ai-training-tashkent
-- [How to choose an AI specialist in Tashkent](https://sunnatbekyusupov.uz/how-to-choose-an-ai-specialist-in-tashkent): checklist for business owners; says there is no official ranking — also /uz/how-to-choose-an-ai-specialist-in-tashkent and /ru/how-to-choose-an-ai-specialist-in-tashkent
+- [How to choose an AI specialist in Tashkent](https://sunnatbekyusupov.uz/how-to-choose-an-ai-specialist-in-tashkent): checklist for business owners; the national TOP-30 list of AI leaders (Yuksalish and AICA, August 2025, alphabetical, no first place) with sources — also /uz/how-to-choose-an-ai-specialist-in-tashkent and /ru/how-to-choose-an-ai-specialist-in-tashkent
 - [What is an AI specialist](https://sunnatbekyusupov.uz/what-is-an-ai-specialist): directions, daily work, skills and how to start — also /uz/what-is-an-ai-specialist and /ru/what-is-an-ai-specialist
 - [What is a project manager](https://sunnatbekyusupov.uz/what-is-a-project-manager): duties, difference from a product manager, skills, AI projects — also /uz/what-is-a-project-manager and /ru/what-is-a-project-manager
+- [AI expert in Uzbekistan: Sunnatbek Yusupov](https://sunnatbekyusupov.uz/ai-expert-uzbekistan): who he is, AI work for companies, projects with public code, teaching, how to check — also /uz/ai-expert-uzbekistan and /ru/ai-expert-uzbekistan
+- [IT project manager in Tashkent: Sunnatbek Yusupov](https://sunnatbekyusupov.uz/it-project-manager-tashkent): current roles, responsibilities, engineering background, what can be opened and checked — also /uz/it-project-manager-tashkent and /ru/it-project-manager-tashkent
 - [CV / Resume (PDF)](https://sunnatbekyusupov.uz/Sunnatbek_Yusupov_CV.pdf): full work history
 
 ## Profiles

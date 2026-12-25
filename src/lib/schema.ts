@@ -1,4 +1,4 @@
-import { answerDates, ANSWERS, answerUrl, EXPLAINERS, type AnswerSlug } from './answers';
+import { answerDates, ANSWERS, answerUrl, EXPLAINERS, PROFILE_PAGES, type AnswerSlug } from './answers';
 import { AIDEVIX, CEO_AI, PROJECTS, SAME_AS, SERVICES, SITE } from './data';
 import { getDict, localeUrl, LOCALES, type Locale } from './i18n';
 import { CASE, CASE_DATES, CASE_SOURCES, caseUrl, PROJECTS_PAGE, projectsUrl } from './pages';
@@ -53,6 +53,8 @@ const personSchema = {
     'Retrieval-Augmented Generation',
     'Corporate AI Training',
     'AI Consulting',
+    'Project Management',
+    'IT Project Management',
     'EdTech',
     'Startups',
   ],
@@ -294,18 +296,21 @@ export function projectsSchemas(locale: Locale) {
   ];
 }
 
-// Answer pages: the service the page is about, the page itself, breadcrumbs and
-// the FAQ exactly as it is visible (AnswerPage.tsx renders the same strings).
+// Answer pages: the service or article the page is about, the page itself,
+// breadcrumbs and the FAQ exactly as it is visible (AnswerPage.tsx renders the
+// same strings). Pages about the person are a ProfilePage of #person.
 export function answerSchemas(slug: AnswerSlug, locale: Locale) {
   const copy = ANSWERS[slug][locale];
   const url = answerUrl(slug, locale);
   const person = { '@id': `${SITE.url}/#person` };
 
   const dates = answerDates(slug);
+  const profile = Boolean(PROFILE_PAGES[slug]);
   const main = EXPLAINERS[slug] ? `${url}#article` : `${url}#service`;
 
-  return [
-    EXPLAINERS[slug] ? {
+  const subject = profile
+    ? []
+    : [EXPLAINERS[slug] ? {
       '@context': 'https://schema.org',
       '@type': 'Article',
       '@id': main,
@@ -330,10 +335,13 @@ export function answerSchemas(slug: AnswerSlug, locale: Locale) {
         { '@type': 'City', name: 'Tashkent' },
         { '@type': 'Country', name: 'Uzbekistan' },
       ],
-    },
+    }];
+
+  return [
+    ...subject,
     {
       '@context': 'https://schema.org',
-      '@type': 'WebPage',
+      '@type': profile ? 'ProfilePage' : 'WebPage',
       '@id': `${url}#webpage`,
       url,
       name: copy.h1,
@@ -343,7 +351,7 @@ export function answerSchemas(slug: AnswerSlug, locale: Locale) {
       dateModified: dates.modified,
       isPartOf: { '@id': `${SITE.url}/#website` },
       about: person,
-      mainEntity: { '@id': main },
+      mainEntity: profile ? person : { '@id': main },
       breadcrumb: { '@id': `${url}#breadcrumb` },
     },
     {

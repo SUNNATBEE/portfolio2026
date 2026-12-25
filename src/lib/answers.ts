@@ -14,6 +14,8 @@ export const ANSWER_SLUGS = [
   'how-to-choose-an-ai-specialist-in-tashkent',
   'what-is-an-ai-specialist',
   'what-is-a-project-manager',
+  'ai-expert-uzbekistan',
+  'it-project-manager-tashkent',
 ] as const;
 
 export type AnswerSlug = (typeof ANSWER_SLUGS)[number];
@@ -27,7 +29,18 @@ export const EXPLAINERS: Partial<Record<AnswerSlug, { published: string; modifie
   'what-is-a-project-manager': { published: '2026-12-24', modified: '2026-12-24' },
 };
 
-export const answerDates = (slug: AnswerSlug) => EXPLAINERS[slug] ?? ANSWER_DATES;
+// Pages about the person himself (ProfilePage with #person as the main entity).
+export const PROFILE_PAGES: Partial<Record<AnswerSlug, { published: string; modified: string }>> = {
+  'ai-expert-uzbekistan': { published: '2026-12-25', modified: '2026-12-25' },
+  'it-project-manager-tashkent': { published: '2026-12-25', modified: '2026-12-25' },
+};
+
+// Pages edited after they were published.
+const REVISED: Partial<Record<AnswerSlug, { published: string; modified: string }>> = {
+  'how-to-choose-an-ai-specialist-in-tashkent': { published: ANSWER_DATES.published, modified: '2026-12-25' },
+};
+
+export const answerDates = (slug: AnswerSlug) => PROFILE_PAGES[slug] ?? EXPLAINERS[slug] ?? REVISED[slug] ?? ANSWER_DATES;
 
 export const answerPath = (slug: AnswerSlug, locale: Locale) => (locale === 'en' ? `/${slug}` : `/${locale}/${slug}`);
 export const answerUrl = (slug: AnswerSlug, locale: Locale) => `${localeUrl(locale)}/${slug}`;
@@ -50,7 +63,8 @@ export type Answer = {
   metaDescription: string;
   footerLabel: string;
   h1: string;
-  serviceName: string;
+  // Used by the Service schema only.
+  serviceName?: string;
   lead: string;
   cta: string;
   message: string;
@@ -105,6 +119,13 @@ const REPO = {
   cli: 'https://github.com/SUNNATBEE/sunnatbeeCLI',
   github: 'https://github.com/SUNNATBEE',
   linkedin: 'https://www.linkedin.com/in/sunnatbekyusupov/',
+};
+
+const TEAM_URL = `${AIDEVIX.url}/team`;
+
+const TOP30 = {
+  spot: 'https://www.spot.uz/ru/2025/09/02/ai-leaders/',
+  zamin: 'https://zamin.uz/en/technology/159045-top-30-experts-who-gave-impetus-to-the-field-of-artificial-intelligence-in-uzbekistan.html',
 };
 
 export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
@@ -728,7 +749,12 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       sections: [
         {
           question: 'Who is the best AI specialist in Tashkent?',
-          answer: 'I know of no official ranking. Catalogues and “top” lists order people by their own rules, and a place in one does not show whether someone can do your task. Treat a list as a source of names, then run the checks below on each.',
+          answer: 'The national list names no first place. In August 2025 the Yuksalish movement and the Central Asian Association for Artificial Intelligence (AICA) published the first national TOP-30 list of AI leaders in Uzbekistan. More than 50 candidates were picked from open sources and recommendations of the Ministry of Digital Technologies, then AICA residents scored them on eight criteria. The list is alphabetical.',
+          more: 'Treat a list as a source of names, then run the checks below on each person.',
+          links: [
+            { label: 'Spot on the list (in Russian)', href: TOP30.spot },
+            { label: 'Zamin on the list (in English)', href: TOP30.zamin },
+          ],
         },
         {
           question: 'Can they show something that works?',
@@ -791,7 +817,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       },
       tools: { heading: 'Questions to prepare on your side', items: ['Which process costs you the most time', 'Where the reliable data is', 'Who will use the system', 'Your monthly budget ceiling'] },
       faq: [
-        { q: 'Is there an official rating of AI specialists in Uzbekistan?', a: 'I know of none. Compare people by working products, code and the terms they put in writing.' },
+        { q: 'Is there an official rating of AI specialists in Uzbekistan?', a: 'There is a national TOP-30 list of AI leaders, published in August 2025 by Yuksalish and AICA. It is alphabetical, not a ranking by places. Compare people by working products, code and the terms they put in writing.' },
         { q: 'Should I order a pilot first?', a: 'Yes, on one process. It costs less to learn there that the data is not ready.' },
         { q: 'What should worry me in an offer?', a: 'Promises that the model will never be wrong, no word about running costs, and accounts that stay with the contractor.' },
         { q: 'Do I need a company or a single specialist?', a: 'It depends on the size of the task and who will support it later. Ask who covers for that person when they are away.' },
@@ -810,7 +836,12 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       sections: [
         {
           question: "Toshkentda eng yaxshi AI mutaxassisi kim?",
-          answer: "Men bunday rasmiy reyting borligini bilmayman. Kataloglar va «top» ro'yxatlar odamlarni o'z qoidasi bo'yicha joylashtiradi, ulardagi o'rin mutaxassis sizning vazifangizni bajara olishini ko'rsatmaydi. Ro'yxatdan ismlarni oling, keyin har birini quyidagicha tekshiring.",
+          answer: "Milliy ro'yxatda birinchi o'rin belgilanmagan. 2025-yil avgustda «Yuksalish» harakati va Markaziy Osiyo sun'iy intellekt assotsiatsiyasi (AICA) O'zbekistonda AI yetakchilarining birinchi milliy TOP-30 ro'yxatini e'lon qildi. Ochiq manbalar va Raqamli texnologiyalar vazirligi tavsiyalari asosida 50 dan ortiq nomzod saralandi, keyin AICA rezidentlari ularni sakkizta mezon bo'yicha baholadi. Ro'yxat alifbo tartibida tuzilgan.",
+          more: "Ro'yxatdan ismlarni oling, keyin har bir odamni quyidagicha tekshiring.",
+          links: [
+            { label: "Spot'dagi maqola (rus tilida)", href: TOP30.spot },
+            { label: "Zamin'dagi maqola (ingliz tilida)", href: TOP30.zamin },
+          ],
         },
         {
           question: "Ishlab turgan narsani ko'rsata oladimi?",
@@ -873,7 +904,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       },
       tools: { heading: "O'zingiz oldindan tayyorlaydigan javoblar", items: ["Qaysi jarayon eng ko'p vaqt oladi", "Ishonchli ma'lumot qayerda", 'Tizimdan kim foydalanadi', 'Oylik byudjet chegarasi'] },
       faq: [
-        { q: "O'zbekistonda AI mutaxassislarining rasmiy reytingi bormi?", a: "Men bunday reytingni bilmayman. Odamlarni ishlab turgan mahsuloti, kodi va yozib bergan shartlari bo'yicha solishtiring." },
+        { q: "O'zbekistonda AI mutaxassislarining rasmiy reytingi bormi?", a: "2025-yil avgustda «Yuksalish» va AICA e'lon qilgan AI yetakchilarining milliy TOP-30 ro'yxati bor. U o'rinlar bo'yicha reyting emas, alifbo tartibida tuzilgan. Odamlarni ishlab turgan mahsuloti, kodi va yozib bergan shartlari bo'yicha solishtiring." },
         { q: 'Avval pilot buyurtma qilish kerakmi?', a: "Ha, bitta jarayonda. Ma'lumot tayyor emasligini shu bosqichda bilish arzonga tushadi." },
         { q: 'Taklifda nima shubha uyg‘otishi kerak?', a: "Model hech qachon xato qilmaydi degan va'da, oylik xarajat haqida hech narsa yo'qligi va akkauntlarning pudratchida qolishi." },
         { q: 'Kompaniya kerakmi yoki bitta mutaxassis?', a: "Bu vazifa hajmiga va keyin kim qarab turishiga bog'liq. O'sha odam yo'qligida o'rnini kim bosishini so'rang." },
@@ -892,7 +923,12 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       sections: [
         {
           question: 'Кто лучший специалист по ИИ в Ташкенте?',
-          answer: 'Официального рейтинга, насколько мне известно, нет. Каталоги и «топы» расставляют людей по своим правилам, и место в таком списке не показывает, справится ли человек с вашей задачей. Берите оттуда имена и проверяйте каждого по пунктам ниже.',
+          answer: 'В национальном списке первого места нет. В августе 2025 года движение «Юксалиш» и Центральноазиатская ассоциация искусственного интеллекта (AICA) опубликовали первый национальный топ-30 лидеров в сфере ИИ в Узбекистане. Более 50 кандидатов отобрали по открытым источникам и рекомендациям Министерства цифровых технологий, затем резиденты AICA оценили их по восьми критериям. Список составлен по алфавиту.',
+          more: 'Берите из списка имена и проверяйте каждого человека по пунктам ниже.',
+          links: [
+            { label: 'Spot о списке', href: TOP30.spot },
+            { label: 'Zamin о списке (на английском)', href: TOP30.zamin },
+          ],
         },
         {
           question: 'Может ли он показать что-то работающее?',
@@ -955,7 +991,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       },
       tools: { heading: 'Что подготовить со своей стороны', items: ['Какой процесс отнимает больше всего времени', 'Где лежат достоверные данные', 'Кто будет пользоваться системой', 'Потолок расходов в месяц'] },
       faq: [
-        { q: 'Есть ли официальный рейтинг специалистов по ИИ в Узбекистане?', a: 'Мне такой неизвестен. Сравнивайте людей по работающим продуктам, коду и условиям, которые они готовы записать.' },
+        { q: 'Есть ли официальный рейтинг специалистов по ИИ в Узбекистане?', a: 'Есть национальный топ-30 лидеров в сфере ИИ, опубликованный в августе 2025 года «Юксалишем» и AICA. Это не рейтинг по местам: имена идут по алфавиту. Сравнивайте людей по работающим продуктам, коду и условиям, которые они готовы записать.' },
         { q: 'Нужен ли сначала пилот?', a: 'Да, на одном процессе. Выяснить на этом этапе, что данные не готовы, выйдет дешевле.' },
         { q: 'Что должно насторожить в предложении?', a: 'Обещание, что модель никогда не ошибётся, отсутствие слов о ежемесячных расходах и аккаунты, которые остаются у подрядчика.' },
         { q: 'Нужна компания или один специалист?', a: 'Зависит от объёма задачи и от того, кто будет сопровождать её потом. Спросите, кто заменит этого человека в его отсутствие.' },
@@ -1095,6 +1131,452 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         { q: "Нужно ли менеджеру проекта уметь программировать?", a: "Не обязательно. В IT знание основных понятий упрощает разговор с командой." },
         { q: "Нужен ли сертификат?", a: "Зависит от работодателя. Читайте требования в вакансии." },
         { q: "Менеджер проекта — это начальник команды?", a: "Не всегда. Он организует работу, а прямым руководителем сотрудников может быть другой человек." },
+      ],
+    },
+  },
+  'ai-expert-uzbekistan': {
+    en: {
+      metaTitle: 'AI expert in Uzbekistan: Sunnatbek Yusupov',
+      metaDescription:
+        'Who Sunnatbek Yusupov is as an AI expert in Uzbekistan: what he does for companies, what you can open and check, whom he teaches and when to write.',
+      footerLabel: 'AI expert in Uzbekistan',
+      h1: 'AI expert in Uzbekistan: Sunnatbek Yusupov',
+      lead: 'My name is Sunnatbek Yusupov. I work with applied AI in Tashkent: I put ready language models to work inside products and company processes, and I teach people to use them. Below is what I have done and where you can check it.',
+      cta: 'Ask me about your task',
+      message: 'Hello! I read your AI expert page and want to ask about a task.',
+      sections: [
+        {
+          question: 'Who is Sunnatbek Yusupov?',
+          answer: 'An AI integration and automation specialist and frontend engineer from Tashkent. I founded Aidevix, an AI-first programming education platform in Uzbek, and I am its CEO. I am also Project Manager and AI Specialist at CEO AI.',
+        },
+        {
+          question: 'What do you do with AI for companies?',
+          answer: 'Four kinds of work, in Uzbek, Russian or English:',
+          list: [
+            'Connecting ChatGPT, Claude or Gemini to a product, CRM, website or Telegram bot.',
+            'Automating sales, support, document and reporting routines.',
+            'Building agents that call tools and search company data.',
+            'Training teams to work AI-first.',
+          ],
+          links: [
+            { label: 'AI integration', href: answerPath('ai-integration-tashkent', 'en') },
+            { label: 'AI agents', href: answerPath('ai-agents-tashkent', 'en') },
+          ],
+        },
+        {
+          question: 'What have you built that I can open?',
+          answer: 'Two things with public code. The AI Coach on aidevix.uz is a mentor chat in Uzbek with AI code review. I designed its AI layer and frontend; the backend infrastructure was built together with the Aidevix team. sunnatbeeCLI is my open-source launcher for 47 AI coding CLIs under the MIT licence.',
+          links: [
+            { label: 'AI Coach: decisions and limits', href: casePath('en') },
+            { label: 'AI Coach chat source code', href: CASE_SOURCES.chatCode },
+            { label: 'sunnatbeeCLI on GitHub', href: REPO.cli },
+          ],
+        },
+        {
+          question: 'Whom do you teach?',
+          answer: 'Developers, children, adults and business owners:',
+          list: [
+            'As Senior Frontend Mentor at MARS IT School I have mentored 200+ frontend engineers. I received its Best Teacher (Q3 2024) award.',
+            'I have taught programming to more than 400 children.',
+            'I have taught AI to 100 children. This is a separate count, and the groups may overlap.',
+            'I teach an offline AI course in Uzbek for adults, beginners and business owners.',
+          ],
+          links: [{ label: 'AI courses and training', href: answerPath('ai-training-tashkent', 'en') }],
+        },
+        {
+          question: 'How can I check your experience?',
+          answer: 'Open the sources and compare them with each other. The code shows how the system works. My part in a team project is my own statement, so ask me about the decisions behind it.',
+          links: [
+            { label: 'Case study', href: casePath('en') },
+            { label: 'GitHub', href: REPO.github },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'CV (PDF)', href: SITE.cv },
+            { label: 'Aidevix team', href: TEAM_URL },
+          ],
+        },
+        {
+          question: 'When should you contact me, and when someone else?',
+          answer: 'Write to me if you want a ready model working inside your business, or want your people to learn how to use it. Look for a researcher or a machine learning engineer if you need academic research or your own model trained. My published work is about integration, not that.',
+          links: [{ label: 'How to choose a specialist, and the national TOP-30 list', href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'en') }],
+        },
+      ],
+      faq: [
+        { q: 'Where are you based?', a: 'In Tashkent. I also work remotely.' },
+        { q: 'Are you a researcher?', a: 'No research work of mine is published here. My work is applied: integration, automation, agents and teaching.' },
+        { q: 'What should the first message contain?', a: 'What your company does, which task takes too long today and which systems it touches.' },
+      ],
+    },
+    uz: {
+      metaTitle: "O'zbekistonda sun'iy intellekt eksperti Sunnatbek Yusupov",
+      metaDescription:
+        "Sunnatbek Yusupov kim: kompaniyalar uchun AI bo'yicha nima qiladi, qaysi ishlarini ochib tekshirsa bo'ladi, kimlarga dars beradi va qachon yozish kerak.",
+      footerLabel: "O'zbekistonda AI eksperti",
+      h1: "O'zbekistonda sun'iy intellekt mutaxassisi: Sunnatbek Yusupov",
+      lead: "Ismim Sunnatbek Yusupov. Toshkentda amaliy sun'iy intellekt bilan shug'ullanaman: tayyor til modellarini mahsulot va kompaniya jarayonlariga ishlataman, odamlarga ulardan foydalanishni o'rgataman. Quyida nima qilganim va uni qayerdan tekshirish mumkinligi yozilgan.",
+      cta: "Vazifangizni yozing",
+      message: "Assalomu alaykum! AI eksperti haqidagi sahifangizni o'qidim, bir vazifa bo'yicha so'ramoqchiman.",
+      sections: [
+        {
+          question: "Sunnatbek Yusupov kim?",
+          answer: "Toshkentlik AI integratsiya va avtomatlashtirish mutaxassisi, frontend muhandis. O'zbek tilidagi AI-first dasturlash ta'limi platformasi Aidevix asoschisi va CEO'siman. Shuningdek, CEO AI'da loyiha menejeri va AI mutaxassisiman.",
+        },
+        {
+          question: "Kompaniyalar uchun AI bilan nima qilasiz?",
+          answer: "To'rt turdagi ish, o'zbek, rus yoki ingliz tilida:",
+          list: [
+            "ChatGPT, Claude yoki Gemini'ni mahsulot, CRM, sayt yoki Telegram botga ulash.",
+            "Savdo, mijozlarga xizmat, hujjat va hisobotdagi takroriy ishlarni avtomatlashtirish.",
+            "Vositalarni chaqiradigan va kompaniya ma'lumotidan qidiradigan agentlar qurish.",
+            "Jamoalarga AI bilan ishlashni o'rgatish.",
+          ],
+          links: [
+            { label: "AI integratsiya", href: answerPath('ai-integration-tashkent', 'uz') },
+            { label: "AI agentlar", href: answerPath('ai-agents-tashkent', 'uz') },
+          ],
+        },
+        {
+          question: "Ochib ko'rsa bo'ladigan nima qurgansiz?",
+          answer: "Kodi ochiq ikkita ish bor. aidevix.uz'dagi AI Coach: o'zbek tilida mentor chat va AI kod tekshiruvi. Uning AI qismini va frontendini men loyihalaganman, backend infratuzilmasi Aidevix jamoasi bilan birga qurilgan. sunnatbeeCLI esa 47 ta AI kodlash CLI'sini ishga tushiradigan, MIT litsenziyali ochiq dasturim.",
+          links: [
+            { label: "AI Coach: qarorlar va cheklovlar", href: casePath('uz') },
+            { label: "AI Coach chatining kodi", href: CASE_SOURCES.chatCode },
+            { label: "GitHub'da sunnatbeeCLI", href: REPO.cli },
+          ],
+        },
+        {
+          question: "Kimlarga dars berasiz?",
+          answer: "Dasturchilar, bolalar, kattalar va biznes egalariga:",
+          list: [
+            "MARS IT School'da Senior Frontend mentor sifatida 200+ frontend muhandisni tayyorlaganman. Maktabning Best Teacher (Q3 2024) mukofotini olganman.",
+            "400 dan ortiq bolaga dasturlashni o'rgatganman.",
+            "100 nafar bolaga sun'iy intellektni o'rgatganman. Bu alohida hisob, guruhlar kesishishi mumkin.",
+            "Kattalar, boshlovchilar va biznes egalari uchun o'zbek tilida oflayn AI kursi o'taman.",
+          ],
+          links: [{ label: "AI kurslari va treninglar", href: answerPath('ai-training-tashkent', 'uz') }],
+        },
+        {
+          question: "Tajribangizni qanday tekshirish mumkin?",
+          answer: "Manbalarni ochib, bir-biri bilan solishtiring. Kod tizim qanday ishlashini ko'rsatadi. Jamoaviy loyihadagi mening ulushim o'z so'zim, shuning uchun qarorlar sababini mendan so'rang.",
+          links: [
+            { label: "Keys", href: casePath('uz') },
+            { label: 'GitHub', href: REPO.github },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'CV (PDF)', href: SITE.cv },
+            { label: "Aidevix jamoasi", href: TEAM_URL },
+          ],
+        },
+        {
+          question: "Qachon menga, qachon boshqa mutaxassisga yozgan ma'qul?",
+          answer: "Tayyor modelni biznesingizda ishlatmoqchi yoki xodimlaringizni o'rgatmoqchi bo'lsangiz, menga yozing. Ilmiy tadqiqot yoki o'z modelingizni o'qitish kerak bo'lsa, tadqiqotchi yoki ML muhandis qidiring. E'lon qilingan ishlarim bu yo'nalishda emas, integratsiya bo'yicha.",
+          links: [{ label: "Mutaxassis tanlash va milliy TOP-30 ro'yxati", href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'uz') }],
+        },
+      ],
+      faq: [
+        { q: "Qayerda ishlaysiz?", a: "Toshkentdaman, masofadan ham ishlayman." },
+        { q: "Siz tadqiqotchimisiz?", a: "Bu saytda ilmiy ishlarim e'lon qilinmagan. Ishim amaliy: integratsiya, avtomatlashtirish, agentlar va o'qitish." },
+        { q: "Birinchi xabarda nima yozish kerak?", a: "Kompaniyangiz nima qilishi, hozir qaysi vazifa ko'p vaqt olayotgani va u qaysi tizimlarga bog'liqligi." },
+      ],
+    },
+    ru: {
+      metaTitle: 'Эксперт по ИИ в Узбекистане: Суннатбек Юсупов',
+      metaDescription:
+        'Кто такой Суннатбек Юсупов: что он делает с ИИ для компаний, какие работы можно открыть и проверить, кого он обучает и в каких случаях ему писать.',
+      footerLabel: 'Эксперт по ИИ в Узбекистане',
+      h1: 'Эксперт по ИИ в Узбекистане: Суннатбек Юсупов',
+      lead: 'Меня зовут Суннатбек Юсупов (Sunnatbek Yusupov). В Ташкенте я занимаюсь прикладным ИИ: встраиваю готовые языковые модели в продукты и процессы компаний и учу людей ими пользоваться. Ниже — что я сделал и где это проверить.',
+      cta: 'Спросить про вашу задачу',
+      message: 'Здравствуйте! Прочитал вашу страницу об эксперте по ИИ и хочу спросить о задаче.',
+      sections: [
+        {
+          question: 'Кто такой Суннатбек Юсупов?',
+          answer: 'Специалист по AI-интеграции и автоматизации и frontend-инженер из Ташкента. Я основатель и CEO Aidevix, AI-first платформы обучения программированию на узбекском. Также работаю руководителем проектов и ИИ-специалистом в CEO AI.',
+        },
+        {
+          question: 'Что вы делаете с ИИ для компаний?',
+          answer: 'Четыре вида работ, на узбекском, русском или английском:',
+          list: [
+            'Подключаю ChatGPT, Claude или Gemini к продукту, CRM, сайту или Telegram-боту.',
+            'Автоматизирую рутину в продажах, поддержке, документах и отчётах.',
+            'Строю агентов, которые вызывают инструменты и ищут по данным компании.',
+            'Учу команды работать с ИИ.',
+          ],
+          links: [
+            { label: 'AI-интеграция', href: answerPath('ai-integration-tashkent', 'ru') },
+            { label: 'ИИ-агенты', href: answerPath('ai-agents-tashkent', 'ru') },
+          ],
+        },
+        {
+          question: 'Что из сделанного вами можно открыть?',
+          answer: 'Две работы с открытым кодом. AI Coach на aidevix.uz — чат-наставник на узбекском и AI-разбор кода. Его AI-часть и фронтенд проектировал я, серверную инфраструктуру мы делали вместе с командой Aidevix. sunnatbeeCLI — мой open-source лаунчер для 47 AI-инструментов кодинга под лицензией MIT.',
+          links: [
+            { label: 'AI Coach: решения и ограничения', href: casePath('ru') },
+            { label: 'Код чата AI Coach', href: CASE_SOURCES.chatCode },
+            { label: 'sunnatbeeCLI на GitHub', href: REPO.cli },
+          ],
+        },
+        {
+          question: 'Кого вы обучаете?',
+          answer: 'Разработчиков, детей, взрослых и владельцев бизнеса:',
+          list: [
+            'Как старший frontend-ментор MARS IT School я подготовил более 200 frontend-инженеров. Получил награду школы Best Teacher (Q3 2024).',
+            'Научил программированию более 400 детей.',
+            'Научил работе с ИИ 100 детей. Это отдельный счёт, группы могут пересекаться.',
+            'Веду офлайн-курс по ИИ на узбекском для взрослых, начинающих и владельцев бизнеса.',
+          ],
+          links: [{ label: 'Курсы и обучение ИИ', href: answerPath('ai-training-tashkent', 'ru') }],
+        },
+        {
+          question: 'Как проверить ваш опыт?',
+          answer: 'Откройте источники и сверьте их между собой. Код показывает, как устроена система. Моя доля в командном проекте — это мои слова, поэтому спросите меня, почему принимались те или иные решения.',
+          links: [
+            { label: 'Кейс', href: casePath('ru') },
+            { label: 'GitHub', href: REPO.github },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'Резюме (PDF)', href: SITE.cv },
+            { label: 'Команда Aidevix', href: TEAM_URL },
+          ],
+        },
+        {
+          question: 'Когда писать мне, а когда другому эксперту?',
+          answer: 'Пишите мне, если нужно, чтобы готовая модель работала в вашем бизнесе, или чтобы сотрудники научились ею пользоваться. Если нужны академические исследования или обучение собственной модели, ищите исследователя или ML-инженера. Мои опубликованные работы — про интеграцию, а не про это.',
+          links: [{ label: 'Как выбрать специалиста и что за список ТОП-30', href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'ru') }],
+        },
+      ],
+      faq: [
+        { q: 'Где вы находитесь?', a: 'В Ташкенте. Работаю и удалённо.' },
+        { q: 'Вы занимаетесь наукой?', a: 'Научных работ на этом сайте нет. Моя работа прикладная: интеграция, автоматизация, агенты и обучение.' },
+        { q: 'Что написать в первом сообщении?', a: 'Чем занимается ваша компания, какая задача сейчас отнимает много времени и с какими системами она связана.' },
+      ],
+    },
+  },
+
+  'it-project-manager-tashkent': {
+    en: {
+      metaTitle: 'IT project manager in Tashkent: Sunnatbek Yusupov',
+      metaDescription:
+        'Sunnatbek Yusupov, IT project manager in Tashkent: current roles, what he answers for, his engineering background, what you can open and how to check.',
+      footerLabel: 'IT project manager in Tashkent',
+      h1: 'IT project manager in Tashkent: Sunnatbek Yusupov',
+      lead: 'I am Sunnatbek Yusupov. I manage IT projects in Tashkent and I also write code. Here are my current roles, what I answer for in them and what you can verify before you write.',
+      cta: 'Write about your project',
+      message: 'Hello! I want to talk about an IT project.',
+      sections: [
+        {
+          question: 'Where are you a project manager now?',
+          answer: 'I hold two project manager roles, both since September 2026, and lead a development team since December 2025:',
+          list: [
+            'CEO AI: Project Manager and AI Specialist.',
+            'Turkish Baby & Adamari: Head of IT and Project Manager.',
+            'Alloplay: Team Lead and Senior Frontend Engineer.',
+          ],
+          links: [{ label: 'CEO AI website', href: CEO_AI.localeUrls.en }],
+        },
+        {
+          question: 'What are you responsible for?',
+          answer: 'It differs by company:',
+          list: [
+            'At CEO AI: the technical architecture and delivery of client projects, from scoping and pilot to production.',
+            'At Turkish Baby & Adamari: the technology roadmap, priorities and delivery. I plan and ship the IT projects together with Otabek Fathullayev and Abdulaziz Obidov.',
+            'At Alloplay: the frontend team of a video streaming platform with DRM protection.',
+          ],
+        },
+        {
+          question: 'How does an engineering background help in this role?',
+          answer: 'Technical questions do not have to be passed on blind. At Alloplay I architected the Next.js and TypeScript application and brought AI-assisted code review, refactoring and test writing into the team’s daily work. So I can discuss with developers how a task will be built, not only when it is due.',
+        },
+        {
+          question: 'Which projects can I open?',
+          answer: 'My own products are public. Client projects of CEO AI and internal projects of Turkish Baby & Adamari are not published here.',
+          list: [
+            'Aidevix, the education platform in Uzbek that I founded.',
+            'The AI Coach inside it, with a written case study.',
+            'sunnatbeeCLI, an open-source command line launcher.',
+          ],
+          links: [
+            { label: 'All projects', href: projectsPath('en') },
+            { label: 'aidevix.uz', href: AIDEVIX.url },
+            { label: 'sunnatbeeCLI', href: REPO.cli },
+          ],
+        },
+        {
+          question: 'What should you prepare before writing to me?',
+          answer: 'A short note is enough. Answer these:',
+          ordered: true,
+          list: [
+            'What should exist when the work is finished?',
+            'What do you already have: a site, a system, a team?',
+            'Who makes the decisions on your side?',
+            'Is there a date that cannot move?',
+          ],
+        },
+        {
+          question: 'How can you check my experience?',
+          answer: 'The CV lists the roles with their dates. LinkedIn, GitHub and the Aidevix team page are other places to compare it with. If you are still deciding what a project manager should do for you, start with the explainer.',
+          links: [
+            { label: 'CV (PDF)', href: SITE.cv },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'GitHub', href: REPO.github },
+            { label: 'Aidevix team', href: TEAM_URL },
+            { label: 'What is a project manager', href: answerPath('what-is-a-project-manager', 'en') },
+          ],
+        },
+      ],
+      faq: [
+        { q: 'Do you work only from Tashkent?', a: 'I am based in Tashkent and also work remotely.' },
+        { q: 'Which languages can the project run in?', a: 'Uzbek, Russian or English.' },
+        { q: 'Do you write code yourself?', a: 'Yes. I am a frontend engineer working with React, Next.js and TypeScript.' },
+      ],
+    },
+    uz: {
+      metaTitle: 'Toshkentda IT loyiha menejeri: Sunnatbek Yusupov',
+      metaDescription:
+        "Sunnatbek Yusupov, Toshkentda IT loyiha menejeri: hozirgi lavozimlari, nimaga javob berishi, muhandislik tajribasi va buni qanday tekshirish mumkin.",
+      footerLabel: 'Toshkentda IT loyiha menejeri',
+      h1: 'Toshkentda IT loyiha menejeri: Sunnatbek Yusupov',
+      lead: "Men Sunnatbek Yusupovman. Toshkentda IT loyihalarni boshqaraman, o'zim ham kod yozaman. Quyida hozirgi lavozimlarim, ularda nimaga javob berishim va yozishdan oldin nimani tekshirsa bo'lishi keltirilgan.",
+      cta: "Loyihangiz haqida yozing",
+      message: "Assalomu alaykum! IT loyiha bo'yicha gaplashmoqchiman.",
+      sections: [
+        {
+          question: "Hozir qayerda loyiha menejeri bo'lib ishlaysiz?",
+          answer: "2026-yil sentyabrdan ikki joyda loyiha menejeriman, 2025-yil dekabrdan esa dasturchilar jamoasini boshqaraman:",
+          list: [
+            "CEO AI: loyiha menejeri va AI mutaxassisi.",
+            "Turkish Baby va Adamari: IT bo'limi rahbari va loyiha menejeri.",
+            "Alloplay: Team Lead va Senior Frontend muhandis.",
+          ],
+          links: [{ label: 'CEO AI sayti', href: CEO_AI.localeUrls.uz }],
+        },
+        {
+          question: "Nimalarga javob berasiz?",
+          answer: "Kompaniyaga qarab farq qiladi:",
+          list: [
+            "CEO AI'da: mijoz loyihalarining texnik arxitekturasi va topshirilishi, talablarni aniqlash va pilotdan ishchi tizimgacha.",
+            "Turkish Baby va Adamari'da: texnologik yo'l xaritasi, ustuvor vazifalar va loyihalarni yetkazish. IT loyihalarni Otabek Fathullayev va Abdulaziz Obidov bilan birga rejalashtirib, amalga oshiramiz.",
+            "Alloplay'da: DRM himoyali video-striming platformasining frontend jamoasi.",
+          ],
+        },
+        {
+          question: "Muhandislik tajribasi bu ishda nima beradi?",
+          answer: "Texnik savolni ko'r-ko'rona boshqaga uzatishga to'g'ri kelmaydi. Alloplay'da Next.js va TypeScript ilovasi arxitekturasini qurganman, jamoaning kundalik ishiga AI yordamida kod tekshirish, refaktoring va test yozishni kiritganman. Shuning uchun dasturchilar bilan faqat muddatni emas, vazifa qanday qurilishini ham muhokama qila olaman.",
+        },
+        {
+          question: "Qaysi loyihalarni ochib ko'rsa bo'ladi?",
+          answer: "O'z mahsulotlarim ochiq. CEO AI mijozlarining loyihalari va Turkish Baby va Adamari ichki loyihalari bu yerda e'lon qilinmagan.",
+          list: [
+            "Aidevix: o'zim asos solgan o'zbek tilidagi ta'lim platformasi.",
+            "Uning ichidagi AI Coach, yozma keysi bilan.",
+            "sunnatbeeCLI: ochiq kodli terminal dasturi.",
+          ],
+          links: [
+            { label: "Barcha loyihalar", href: projectsPath('uz') },
+            { label: 'aidevix.uz', href: AIDEVIX.url },
+            { label: 'sunnatbeeCLI', href: REPO.cli },
+          ],
+        },
+        {
+          question: "Menga yozishdan oldin nimani tayyorlash kerak?",
+          answer: "Qisqa xabar yetarli. Shu savollarga javob bering:",
+          ordered: true,
+          list: [
+            "Ish tugaganda nima tayyor bo'lishi kerak?",
+            "Hozir sizda nima bor: sayt, tizim, jamoa?",
+            "Sizning tomonda qarorni kim qabul qiladi?",
+            "Ko'chirib bo'lmaydigan sana bormi?",
+          ],
+        },
+        {
+          question: "Tajribangizni qanday tekshirish mumkin?",
+          answer: "Rezyumeda lavozimlar sanalari bilan yozilgan. Uni LinkedIn, GitHub va Aidevix jamoasi sahifasi bilan solishtiring. Loyiha menejeri sizga nima qilib berishi kerakligini hali aniqlamagan bo'lsangiz, avval tushuntirish sahifasini o'qing.",
+          links: [
+            { label: 'CV (PDF)', href: SITE.cv },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'GitHub', href: REPO.github },
+            { label: "Aidevix jamoasi", href: TEAM_URL },
+            { label: "Loyiha menejeri kim", href: answerPath('what-is-a-project-manager', 'uz') },
+          ],
+        },
+      ],
+      faq: [
+        { q: "Faqat Toshkentdan ishlaysizmi?", a: "Toshkentdaman, masofadan ham ishlayman." },
+        { q: "Loyiha qaysi tilda yuritiladi?", a: "O'zbek, rus yoki ingliz tilida." },
+        { q: "O'zingiz kod yozasizmi?", a: "Ha. React, Next.js va TypeScript bilan ishlaydigan frontend muhandisman." },
+      ],
+    },
+    ru: {
+      metaTitle: 'IT project manager в Ташкенте: Суннатбек Юсупов',
+      metaDescription:
+        'Суннатбек Юсупов, IT project manager в Ташкенте: где работает сейчас, за что отвечает, инженерный опыт, какие проекты открыть и как всё проверить.',
+      footerLabel: 'IT project manager в Ташкенте',
+      h1: 'IT project manager в Ташкенте: Суннатбек Юсупов',
+      lead: 'Я Суннатбек Юсупов (Sunnatbek Yusupov). Веду IT-проекты в Ташкенте и сам пишу код. Ниже — где я работаю сейчас, за что там отвечаю и что можно проверить до того, как писать.',
+      cta: 'Написать о проекте',
+      message: 'Здравствуйте! Хочу обсудить IT-проект.',
+      sections: [
+        {
+          question: 'Где вы сейчас работаете менеджером проектов?',
+          answer: 'С сентября 2026 года у меня две роли project manager, а с декабря 2025 года я руковожу командой разработчиков:',
+          list: [
+            'CEO AI — руководитель проектов и ИИ-специалист.',
+            'Turkish Baby и Adamari — руководитель IT-отдела и project manager.',
+            'Alloplay — team lead и senior frontend-инженер.',
+          ],
+          links: [{ label: 'Сайт CEO AI', href: CEO_AI.localeUrls.ru }],
+        },
+        {
+          question: 'За что вы отвечаете?',
+          answer: 'В каждой компании за своё:',
+          list: [
+            'В CEO AI — за техническую архитектуру и сдачу клиентских проектов: от постановки задачи и пилота до запуска.',
+            'В Turkish Baby и Adamari — за технологическую дорожную карту, приоритеты и реализацию. IT-проекты мы планируем и запускаем вместе с Отабеком Фатхуллаевым и Абдулазизом Обидовым.',
+            'В Alloplay — за frontend-команду стриминговой платформы с DRM-защитой видео.',
+          ],
+        },
+        {
+          question: 'Чем в этой роли помогает инженерный опыт?',
+          answer: 'Технический вопрос не приходится передавать дальше вслепую. В Alloplay я спроектировал приложение на Next.js и TypeScript и ввёл в ежедневную работу команды разбор кода, рефакторинг и написание тестов с помощью ИИ. Поэтому с разработчиками я обсуждаю не только срок, но и то, как задача будет сделана.',
+        },
+        {
+          question: 'Какие проекты можно открыть?',
+          answer: 'Мои собственные продукты открыты. Клиентские проекты CEO AI и внутренние проекты Turkish Baby и Adamari здесь не опубликованы.',
+          list: [
+            'Aidevix — образовательная платформа на узбекском, которую я основал.',
+            'AI Coach внутри неё, с письменным разбором.',
+            'sunnatbeeCLI — open-source программа для терминала.',
+          ],
+          links: [
+            { label: 'Все проекты', href: projectsPath('ru') },
+            { label: 'aidevix.uz', href: AIDEVIX.url },
+            { label: 'sunnatbeeCLI', href: REPO.cli },
+          ],
+        },
+        {
+          question: 'Что подготовить, прежде чем писать мне?',
+          answer: 'Хватит короткого сообщения. Ответьте на вопросы:',
+          ordered: true,
+          list: [
+            'Что должно быть готово, когда работа закончится?',
+            'Что у вас уже есть: сайт, система, команда?',
+            'Кто с вашей стороны принимает решения?',
+            'Есть ли дата, которую нельзя сдвинуть?',
+          ],
+        },
+        {
+          question: 'Как проверить ваш опыт?',
+          answer: 'В резюме роли указаны с датами. Сравните его с LinkedIn, GitHub и страницей команды Aidevix. Если вы ещё не решили, что должен делать для вас менеджер проекта, начните с объяснения профессии.',
+          links: [
+            { label: 'Резюме (PDF)', href: SITE.cv },
+            { label: 'LinkedIn', href: REPO.linkedin },
+            { label: 'GitHub', href: REPO.github },
+            { label: 'Команда Aidevix', href: TEAM_URL },
+            { label: 'Кто такой менеджер проекта', href: answerPath('what-is-a-project-manager', 'ru') },
+          ],
+        },
+      ],
+      faq: [
+        { q: 'Работаете только в Ташкенте?', a: 'Я живу в Ташкенте, работаю и удалённо.' },
+        { q: 'На каком языке можно вести проект?', a: 'На узбекском, русском или английском.' },
+        { q: 'Вы сами пишете код?', a: 'Да. Я frontend-инженер, работаю с React, Next.js и TypeScript.' },
       ],
     },
   },
