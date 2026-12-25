@@ -23,21 +23,21 @@ export const projectsUrl = (locale: Locale) => `${localeUrl(locale)}${PROJECTS_P
 export const PROJECTS_PAGE: Record<Locale, { title: string; metaTitle: string; metaDescription: string; all: string }> = {
   en: {
     title: 'Projects by Sunnatbek Yusupov',
-    metaTitle: 'Projects: Aidevix, AI Coach, CLI and mobile app',
+    metaTitle: 'Projects: Aidevix, AI Coach, CLI, mobile app',
     metaDescription:
       'Aidevix, an AI-first programming education platform in Uzbek, its Node.js/Express API, mobile app, open-source AI CLI launcher and LLM AI Coach.',
     all: 'All projects',
   },
   uz: {
     title: 'Sunnatbek Yusupov loyihalari',
-    metaTitle: 'Loyihalar: Aidevix, AI Coach, CLI va mobil ilova',
+    metaTitle: 'Loyihalar: Aidevix, AI Coach, CLI, ilova',
     metaDescription:
       "Aidevix — o'zbek tilidagi AI-first dasturlash ta'limi platformasi, uning Node.js/Express API'si, mobil ilovasi, ochiq kodli CLI va AI Coach.",
     all: 'Barcha loyihalar',
   },
   ru: {
     title: 'Проекты Суннатбека Юсупова',
-    metaTitle: 'Проекты: Aidevix, AI Coach, CLI и мобильное приложение',
+    metaTitle: 'Проекты: Aidevix, AI Coach, CLI, приложение',
     metaDescription:
       'Aidevix — AI-first платформа обучения программированию на узбекском: API на Node.js/Express, мобильное приложение, open-source CLI и AI Coach.',
     all: 'Все проекты',
@@ -223,7 +223,7 @@ export type CaseCopy = {
 
 export const CASE: Record<Locale, CaseCopy> = {
   en: {
-    metaTitle: 'How I built the Aidevix AI Coach — decisions, limits, open code',
+    metaTitle: 'How I built Aidevix AI Coach, with code',
     metaDescription:
       'Sunnatbek Yusupov on building the Aidevix AI Coach: request flow, provider fallback, hallucination and cost controls, limits. Source code linked.',
     eyebrow: 'case study',
@@ -326,7 +326,7 @@ export const CASE: Record<Locale, CaseCopy> = {
     },
   },
   uz: {
-    metaTitle: 'Aidevix AI Coach’ni qanday qurdim — qarorlar, cheklovlar, ochiq kod',
+    metaTitle: 'Aidevix AI Coach qanday qurildi: ochiq kod',
     metaDescription:
       "Sunnatbek Yusupov Aidevix AI Coach'ni qanday qurgani haqida: so'rov oqimi, provayder zaxirasi, gallyutsinatsiya va xarajat nazorati, cheklovlar. Kod ochiq.",
     eyebrow: 'keys',
@@ -429,7 +429,7 @@ export const CASE: Record<Locale, CaseCopy> = {
     },
   },
   ru: {
-    metaTitle: 'Как я построил Aidevix AI Coach — решения, ограничения, открытый код',
+    metaTitle: 'Как я построил Aidevix AI Coach, с кодом',
     metaDescription:
       'Суннатбек Юсупов о том, как устроен Aidevix AI Coach: путь запроса, резервные провайдеры, контроль галлюцинаций и расходов, ограничения. Код открыт.',
     eyebrow: 'кейс',
