@@ -1141,7 +1141,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         'Who Sunnatbek Yusupov is as an AI expert in Uzbekistan: what he does for companies, what you can open and check, whom he teaches and when to write.',
       footerLabel: 'AI expert in Uzbekistan',
       h1: 'AI expert in Uzbekistan: Sunnatbek Yusupov',
-      lead: 'My name is Sunnatbek Yusupov. I work with applied AI in Tashkent: I put ready language models to work inside products and company processes, and I teach people to use them. Below is what I have done and where you can check it.',
+      lead: 'My name is Sunnatbek Yusupov. I work with applied AI in Tashkent: I put existing language models to work inside products and company processes, and I teach people to use them. Below is what I have done and where you can check it.',
       cta: 'Ask me about your task',
       message: 'Hello! I read your AI expert page and want to ask about a task.',
       sections: [
@@ -1165,7 +1165,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'What have you built that I can open?',
-          answer: 'Two things with public code. The AI Coach on aidevix.uz is a mentor chat in Uzbek with AI code review. I designed its AI layer and frontend; the backend infrastructure was built together with the Aidevix team. sunnatbeeCLI is my open-source launcher for 47 AI coding CLIs under the MIT licence.',
+          answer: 'Here are two, both with public code. The AI Coach on aidevix.uz is a mentor chat in Uzbek with AI code review. I designed its AI layer and frontend; the backend infrastructure was built together with the Aidevix team. sunnatbeeCLI is my open-source launcher for 47 AI coding CLIs under the MIT license.',
           links: [
             { label: 'AI Coach: decisions and limits', href: casePath('en') },
             { label: 'AI Coach chat source code', href: CASE_SOURCES.chatCode },
@@ -1196,7 +1196,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'When should you contact me, and when someone else?',
-          answer: 'Write to me if you want a ready model working inside your business, or want your people to learn how to use it. Look for a researcher or a machine learning engineer if you need academic research or your own model trained. My published work is about integration, not that.',
+          answer: 'Write to me if you want an existing model working inside your business, or want your people to learn how to use it. Look for a researcher or a machine learning engineer if you need academic research or your own model trained. My published work is about integration, not that.',
           links: [{ label: 'How to choose a specialist, and the national TOP-30 list', href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'en') }],
         },
       ],
@@ -1211,8 +1211,8 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       metaDescription:
         "Sunnatbek Yusupov kim: kompaniyalar uchun AI bo'yicha nima qiladi, qaysi ishlarini ochib tekshirsa bo'ladi, kimlarga dars beradi va qachon yozish kerak.",
       footerLabel: "O'zbekistonda AI eksperti",
-      h1: "O'zbekistonda sun'iy intellekt mutaxassisi: Sunnatbek Yusupov",
-      lead: "Ismim Sunnatbek Yusupov. Toshkentda amaliy sun'iy intellekt bilan shug'ullanaman: tayyor til modellarini mahsulot va kompaniya jarayonlariga ishlataman, odamlarga ulardan foydalanishni o'rgataman. Quyida nima qilganim va uni qayerdan tekshirish mumkinligi yozilgan.",
+      h1: "O'zbekistonda sun'iy intellekt eksperti: Sunnatbek Yusupov",
+      lead: "Ismim Sunnatbek Yusupov. Toshkentda amaliy sun'iy intellekt bilan shug'ullanaman: tayyor til modellarini mahsulotlarga va kompaniya jarayonlariga joriy qilaman, odamlarga ulardan foydalanishni o'rgataman. Quyida nima qilganim va uni qayerdan tekshirish mumkinligi yozilgan.",
       cta: "Vazifangizni yozing",
       message: "Assalomu alaykum! AI eksperti haqidagi sahifangizni o'qidim, bir vazifa bo'yicha so'ramoqchiman.",
       sections: [
@@ -1226,7 +1226,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
           list: [
             "ChatGPT, Claude yoki Gemini'ni mahsulot, CRM, sayt yoki Telegram botga ulash.",
             "Savdo, mijozlarga xizmat, hujjat va hisobotdagi takroriy ishlarni avtomatlashtirish.",
-            "Vositalarni chaqiradigan va kompaniya ma'lumotidan qidiradigan agentlar qurish.",
+            "Tashqi vositalar bilan ishlaydigan va kompaniya ma'lumotlaridan qidiradigan agentlar qurish.",
             "Jamoalarga AI bilan ishlashni o'rgatish.",
           ],
           links: [
@@ -1236,7 +1236,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: "Ochib ko'rsa bo'ladigan nima qurgansiz?",
-          answer: "Kodi ochiq ikkita ish bor. aidevix.uz'dagi AI Coach: o'zbek tilida mentor chat va AI kod tekshiruvi. Uning AI qismini va frontendini men loyihalaganman, backend infratuzilmasi Aidevix jamoasi bilan birga qurilgan. sunnatbeeCLI esa 47 ta AI kodlash CLI'sini ishga tushiradigan, MIT litsenziyali ochiq dasturim.",
+          answer: "Masalan, kodi ochiq ikkita ish. aidevix.uz'dagi AI Coach: o'zbek tilida mentor chat va AI kod tekshiruvi. Uning AI qismini va frontendini men loyihalaganman, backend infratuzilmasi Aidevix jamoasi bilan birga qurilgan. sunnatbeeCLI esa 47 ta AI dasturlash CLI vositasini ishga tushiradigan, MIT litsenziyali ochiq kodli dasturim.",
           links: [
             { label: "AI Coach: qarorlar va cheklovlar", href: casePath('uz') },
             { label: "AI Coach chatining kodi", href: CASE_SOURCES.chatCode },
@@ -1249,14 +1249,14 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
           list: [
             "MARS IT School'da Senior Frontend mentor sifatida 200+ frontend muhandisni tayyorlaganman. Maktabning Best Teacher (Q3 2024) mukofotini olganman.",
             "400 dan ortiq bolaga dasturlashni o'rgatganman.",
-            "100 nafar bolaga sun'iy intellektni o'rgatganman. Bu alohida hisob, guruhlar kesishishi mumkin.",
+            "100 nafar bolaga sun'iy intellektni o'rgatganman. Bu alohida hisob, ayrim o'quvchilar ikkala guruhda ham bo'lishi mumkin.",
             "Kattalar, boshlovchilar va biznes egalari uchun o'zbek tilida oflayn AI kursi o'taman.",
           ],
           links: [{ label: "AI kurslari va treninglar", href: answerPath('ai-training-tashkent', 'uz') }],
         },
         {
           question: "Tajribangizni qanday tekshirish mumkin?",
-          answer: "Manbalarni ochib, bir-biri bilan solishtiring. Kod tizim qanday ishlashini ko'rsatadi. Jamoaviy loyihadagi mening ulushim o'z so'zim, shuning uchun qarorlar sababini mendan so'rang.",
+          answer: "Manbalarni ochib, bir-biri bilan solishtiring. Kod tizim qanday ishlashini ko'rsatadi. Jamoaviy loyihadagi ulushimni faqat mening so'zimdan bilasiz, shuning uchun qarorlar sababini mendan so'rang.",
           links: [
             { label: "Keys", href: casePath('uz') },
             { label: 'GitHub', href: REPO.github },
@@ -1284,8 +1284,8 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
       footerLabel: 'Эксперт по ИИ в Узбекистане',
       h1: 'Эксперт по ИИ в Узбекистане: Суннатбек Юсупов',
       lead: 'Меня зовут Суннатбек Юсупов (Sunnatbek Yusupov). В Ташкенте я занимаюсь прикладным ИИ: встраиваю готовые языковые модели в продукты и процессы компаний и учу людей ими пользоваться. Ниже — что я сделал и где это проверить.',
-      cta: 'Спросить про вашу задачу',
-      message: 'Здравствуйте! Прочитал вашу страницу об эксперте по ИИ и хочу спросить о задаче.',
+      cta: 'Спросить о своей задаче',
+      message: 'Здравствуйте! Пишу со страницы об эксперте по ИИ и хочу спросить о задаче.',
       sections: [
         {
           question: 'Кто такой Суннатбек Юсупов?',
@@ -1297,7 +1297,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
           list: [
             'Подключаю ChatGPT, Claude или Gemini к продукту, CRM, сайту или Telegram-боту.',
             'Автоматизирую рутину в продажах, поддержке, документах и отчётах.',
-            'Строю агентов, которые вызывают инструменты и ищут по данным компании.',
+            'Строю агентов, которые используют внешние инструменты и ищут информацию в данных компании.',
             'Учу команды работать с ИИ.',
           ],
           links: [
@@ -1307,7 +1307,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'Что из сделанного вами можно открыть?',
-          answer: 'Две работы с открытым кодом. AI Coach на aidevix.uz — чат-наставник на узбекском и AI-разбор кода. Его AI-часть и фронтенд проектировал я, серверную инфраструктуру мы делали вместе с командой Aidevix. sunnatbeeCLI — мой open-source лаунчер для 47 AI-инструментов кодинга под лицензией MIT.',
+          answer: 'Например, две работы с открытым кодом. AI Coach на aidevix.uz — чат-наставник на узбекском и AI-разбор кода. Его AI-часть и фронтенд проектировал я, серверную инфраструктуру мы делали вместе с командой Aidevix. sunnatbeeCLI — мой open-source лаунчер для 47 AI-CLI для программирования под лицензией MIT.',
           links: [
             { label: 'AI Coach: решения и ограничения', href: casePath('ru') },
             { label: 'Код чата AI Coach', href: CASE_SOURCES.chatCode },
@@ -1320,14 +1320,14 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
           list: [
             'Как старший frontend-ментор MARS IT School я подготовил более 200 frontend-инженеров. Получил награду школы Best Teacher (Q3 2024).',
             'Научил программированию более 400 детей.',
-            'Научил работе с ИИ 100 детей. Это отдельный счёт, группы могут пересекаться.',
+            'Научил работе с ИИ 100 детей. Это отдельный подсчёт, группы могут пересекаться.',
             'Веду офлайн-курс по ИИ на узбекском для взрослых, начинающих и владельцев бизнеса.',
           ],
           links: [{ label: 'Курсы и обучение ИИ', href: answerPath('ai-training-tashkent', 'ru') }],
         },
         {
           question: 'Как проверить ваш опыт?',
-          answer: 'Откройте источники и сверьте их между собой. Код показывает, как устроена система. Моя доля в командном проекте — это мои слова, поэтому спросите меня, почему принимались те или иные решения.',
+          answer: 'Откройте источники и сверьте их между собой. Код показывает, как устроена система. О моей роли в командном проекте вы знаете только с моих слов, поэтому спросите меня, почему принимались те или иные решения.',
           links: [
             { label: 'Кейс', href: casePath('ru') },
             { label: 'GitHub', href: REPO.github },
@@ -1338,7 +1338,7 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'Когда писать мне, а когда другому эксперту?',
-          answer: 'Пишите мне, если нужно, чтобы готовая модель работала в вашем бизнесе, или чтобы сотрудники научились ею пользоваться. Если нужны академические исследования или обучение собственной модели, ищите исследователя или ML-инженера. Мои опубликованные работы — про интеграцию, а не про это.',
+          answer: 'Пишите мне, если нужно, чтобы готовая модель работала в вашем бизнесе, или чтобы сотрудники научились ею пользоваться. Если нужны академические исследования или обучение собственной модели, ищите исследователя или ML-инженера. Мои опубликованные работы посвящены интеграции.',
           links: [{ label: 'Как выбрать специалиста и что за список ТОП-30', href: answerPath('how-to-choose-an-ai-specialist-in-tashkent', 'ru') }],
         },
       ],
@@ -1354,16 +1354,16 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
     en: {
       metaTitle: 'IT project manager in Tashkent: Sunnatbek Yusupov',
       metaDescription:
-        'Sunnatbek Yusupov, IT project manager in Tashkent: current roles, what he answers for, his engineering background, what you can open and how to check.',
+        'Sunnatbek Yusupov, IT project manager in Tashkent: current roles, what he is responsible for, engineering background, what you can open and check.',
       footerLabel: 'IT project manager in Tashkent',
       h1: 'IT project manager in Tashkent: Sunnatbek Yusupov',
-      lead: 'I am Sunnatbek Yusupov. I manage IT projects in Tashkent and I also write code. Here are my current roles, what I answer for in them and what you can verify before you write.',
+      lead: 'I am Sunnatbek Yusupov. I manage IT projects in Tashkent and I also write code. Here are my current roles, what I am responsible for in them and what you can verify before you write.',
       cta: 'Write about your project',
       message: 'Hello! I want to talk about an IT project.',
       sections: [
         {
           question: 'Where are you a project manager now?',
-          answer: 'I hold two project manager roles, both since September 2026, and lead a development team since December 2025:',
+          answer: 'I hold two project manager roles, both since September 2026, and lead a frontend team since December 2025:',
           list: [
             'CEO AI: Project Manager and AI Specialist.',
             'Turkish Baby & Adamari: Head of IT and Project Manager.',
@@ -1382,15 +1382,17 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'How does an engineering background help in this role?',
-          answer: 'Technical questions do not have to be passed on blind. At Alloplay I architected the Next.js and TypeScript application and brought AI-assisted code review, refactoring and test writing into the team’s daily work. So I can discuss with developers how a task will be built, not only when it is due.',
+          answer: 'Technical questions do not have to be passed along blindly. At Alloplay I architected a scalable Next.js and TypeScript application and brought AI-assisted code review, refactoring and test writing into the team’s daily work. So I can discuss with developers how a task will be built, not only when it is due.',
         },
         {
           question: 'Which projects can I open?',
-          answer: 'My own products are public. Client projects of CEO AI and internal projects of Turkish Baby & Adamari are not published here.',
+          answer: 'Client projects of CEO AI and internal projects of Turkish Baby & Adamari are not published here.',
+          moreFirst: true,
+          more: 'My own products are public:',
           list: [
             'Aidevix, the education platform in Uzbek that I founded.',
             'The AI Coach inside it, with a written case study.',
-            'sunnatbeeCLI, an open-source command line launcher.',
+            'sunnatbeeCLI, an open-source command-line launcher.',
           ],
           links: [
             { label: 'All projects', href: projectsPath('en') },
@@ -1411,12 +1413,11 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'How can you check my experience?',
-          answer: 'The CV lists the roles with their dates. LinkedIn, GitHub and the Aidevix team page are other places to compare it with. If you are still deciding what a project manager should do for you, start with the explainer.',
+          answer: 'The CV lists the roles with their dates. LinkedIn and GitHub are other places to compare it with. If you are still deciding what a project manager should do for you, start with the explainer.',
           links: [
             { label: 'CV (PDF)', href: SITE.cv },
             { label: 'LinkedIn', href: REPO.linkedin },
             { label: 'GitHub', href: REPO.github },
-            { label: 'Aidevix team', href: TEAM_URL },
             { label: 'What is a project manager', href: answerPath('what-is-a-project-manager', 'en') },
           ],
         },
@@ -1433,13 +1434,13 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         "Sunnatbek Yusupov, Toshkentda IT loyiha menejeri: hozirgi lavozimlari, nimaga javob berishi, muhandislik tajribasi va buni qanday tekshirish mumkin.",
       footerLabel: 'Toshkentda IT loyiha menejeri',
       h1: 'Toshkentda IT loyiha menejeri: Sunnatbek Yusupov',
-      lead: "Men Sunnatbek Yusupovman. Toshkentda IT loyihalarni boshqaraman, o'zim ham kod yozaman. Quyida hozirgi lavozimlarim, ularda nimaga javob berishim va yozishdan oldin nimani tekshirsa bo'lishi keltirilgan.",
+      lead: "Men Sunnatbek Yusupovman. Toshkentda IT loyihalarni boshqaraman, o'zim ham kod yozaman. Quyida hozirgi lavozimlarim, ularda nimaga javob berishim va yozishdan oldin nimani tekshirish mumkinligi yozilgan.",
       cta: "Loyihangiz haqida yozing",
       message: "Assalomu alaykum! IT loyiha bo'yicha gaplashmoqchiman.",
       sections: [
         {
           question: "Hozir qayerda loyiha menejeri bo'lib ishlaysiz?",
-          answer: "2026-yil sentyabrdan ikki joyda loyiha menejeriman, 2025-yil dekabrdan esa dasturchilar jamoasini boshqaraman:",
+          answer: "2026-yil sentabrdan ikkita loyiha menejeri lavozimida ishlayman, 2025-yil dekabrdan esa frontend jamoasini boshqaraman:",
           list: [
             "CEO AI: loyiha menejeri va AI mutaxassisi.",
             "Turkish Baby va Adamari: IT bo'limi rahbari va loyiha menejeri.",
@@ -1451,18 +1452,20 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
           question: "Nimalarga javob berasiz?",
           answer: "Kompaniyaga qarab farq qiladi:",
           list: [
-            "CEO AI'da: mijoz loyihalarining texnik arxitekturasi va topshirilishi, talablarni aniqlash va pilotdan ishchi tizimgacha.",
+            "CEO AI'da: mijoz loyihalarining texnik arxitekturasi va yetkazib berilishi, talablarni aniqlash va pilotdan ishchi tizimgacha.",
             "Turkish Baby va Adamari'da: texnologik yo'l xaritasi, ustuvor vazifalar va loyihalarni yetkazish. IT loyihalarni Otabek Fathullayev va Abdulaziz Obidov bilan birga rejalashtirib, amalga oshiramiz.",
             "Alloplay'da: DRM himoyali video-striming platformasining frontend jamoasi.",
           ],
         },
         {
           question: "Muhandislik tajribasi bu ishda nima beradi?",
-          answer: "Texnik savolni ko'r-ko'rona boshqaga uzatishga to'g'ri kelmaydi. Alloplay'da Next.js va TypeScript ilovasi arxitekturasini qurganman, jamoaning kundalik ishiga AI yordamida kod tekshirish, refaktoring va test yozishni kiritganman. Shuning uchun dasturchilar bilan faqat muddatni emas, vazifa qanday qurilishini ham muhokama qila olaman.",
+          answer: "Texnik savolni ko'r-ko'rona boshqaga uzatishga to'g'ri kelmaydi. Alloplay'da Next.js va TypeScript ilovasi arxitekturasini qurganman, jamoaning kundalik ishiga AI yordamida kod tekshirish, refaktoring va test yozishni kiritganman. Shuning uchun dasturchilar bilan faqat muddatni emas, vazifa qanday amalga oshirilishini ham muhokama qila olaman.",
         },
         {
           question: "Qaysi loyihalarni ochib ko'rsa bo'ladi?",
-          answer: "O'z mahsulotlarim ochiq. CEO AI mijozlarining loyihalari va Turkish Baby va Adamari ichki loyihalari bu yerda e'lon qilinmagan.",
+          answer: "CEO AI mijozlarining loyihalari hamda Turkish Baby va Adamari'ning ichki loyihalari bu yerda e'lon qilinmagan.",
+          moreFirst: true,
+          more: "O'z mahsulotlarim ochiq:",
           list: [
             "Aidevix: o'zim asos solgan o'zbek tilidagi ta'lim platformasi.",
             "Uning ichidagi AI Coach, yozma keysi bilan.",
@@ -1487,12 +1490,11 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: "Tajribangizni qanday tekshirish mumkin?",
-          answer: "Rezyumeda lavozimlar sanalari bilan yozilgan. Uni LinkedIn, GitHub va Aidevix jamoasi sahifasi bilan solishtiring. Loyiha menejeri sizga nima qilib berishi kerakligini hali aniqlamagan bo'lsangiz, avval tushuntirish sahifasini o'qing.",
+          answer: "Rezyumeda lavozimlar sanalari bilan yozilgan. Uni LinkedIn va GitHub bilan solishtiring. Loyiha menejeri sizga nima qilib berishi kerakligini hali aniqlamagan bo'lsangiz, avval tushuntirish sahifasini o'qing.",
           links: [
             { label: 'CV (PDF)', href: SITE.cv },
             { label: 'LinkedIn', href: REPO.linkedin },
             { label: 'GitHub', href: REPO.github },
-            { label: "Aidevix jamoasi", href: TEAM_URL },
             { label: "Loyiha menejeri kim", href: answerPath('what-is-a-project-manager', 'uz') },
           ],
         },
@@ -1506,16 +1508,16 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
     ru: {
       metaTitle: 'IT project manager в Ташкенте: Суннатбек Юсупов',
       metaDescription:
-        'Суннатбек Юсупов, IT project manager в Ташкенте: где работает сейчас, за что отвечает, инженерный опыт, какие проекты открыть и как всё проверить.',
+        'Суннатбек Юсупов, IT project manager в Ташкенте: где работает сейчас, за что отвечает, инженерный опыт, какие проекты можно открыть и как всё проверить.',
       footerLabel: 'IT project manager в Ташкенте',
       h1: 'IT project manager в Ташкенте: Суннатбек Юсупов',
-      lead: 'Я Суннатбек Юсупов (Sunnatbek Yusupov). Веду IT-проекты в Ташкенте и сам пишу код. Ниже — где я работаю сейчас, за что там отвечаю и что можно проверить до того, как писать.',
+      lead: 'Я Суннатбек Юсупов (Sunnatbek Yusupov). Веду IT-проекты в Ташкенте и сам пишу код. Ниже — где я работаю сейчас, за что там отвечаю и что можно проверить прежде чем написать.',
       cta: 'Написать о проекте',
       message: 'Здравствуйте! Хочу обсудить IT-проект.',
       sections: [
         {
           question: 'Где вы сейчас работаете менеджером проектов?',
-          answer: 'С сентября 2026 года у меня две роли project manager, а с декабря 2025 года я руковожу командой разработчиков:',
+          answer: 'С сентября 2026 года у меня две роли менеджера проектов, а с декабря 2025 года я руковожу frontend-командой:',
           list: [
             'CEO AI — руководитель проектов и ИИ-специалист.',
             'Turkish Baby и Adamari — руководитель IT-отдела и project manager.',
@@ -1534,14 +1536,16 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'Чем в этой роли помогает инженерный опыт?',
-          answer: 'Технический вопрос не приходится передавать дальше вслепую. В Alloplay я спроектировал приложение на Next.js и TypeScript и ввёл в ежедневную работу команды разбор кода, рефакторинг и написание тестов с помощью ИИ. Поэтому с разработчиками я обсуждаю не только срок, но и то, как задача будет сделана.',
+          answer: 'Технический вопрос не приходится передавать дальше вслепую. В Alloplay я спроектировал приложение на Next.js и TypeScript и ввёл в ежедневную работу команды разбор кода, рефакторинг и написание тестов с помощью ИИ. Поэтому с разработчиками я могу обсудить не только срок, но и то, как задача будет сделана.',
         },
         {
           question: 'Какие проекты можно открыть?',
-          answer: 'Мои собственные продукты открыты. Клиентские проекты CEO AI и внутренние проекты Turkish Baby и Adamari здесь не опубликованы.',
+          answer: 'Клиентские проекты CEO AI и внутренние проекты Turkish Baby и Adamari здесь не опубликованы.',
+          moreFirst: true,
+          more: 'Мои собственные продукты открыты:',
           list: [
             'Aidevix — образовательная платформа на узбекском, которую я основал.',
-            'AI Coach внутри неё, с письменным разбором.',
+            'AI Coach внутри неё, с подробным кейсом.',
             'sunnatbeeCLI — open-source программа для терминала.',
           ],
           links: [
@@ -1563,12 +1567,11 @@ export const ANSWERS: Record<AnswerSlug, Record<Locale, Answer>> = {
         },
         {
           question: 'Как проверить ваш опыт?',
-          answer: 'В резюме роли указаны с датами. Сравните его с LinkedIn, GitHub и страницей команды Aidevix. Если вы ещё не решили, что должен делать для вас менеджер проекта, начните с объяснения профессии.',
+          answer: 'В резюме роли указаны с датами. Сравните его с LinkedIn и GitHub. Если вы ещё не решили, что должен делать для вас менеджер проекта, начните со страницы о профессии.',
           links: [
             { label: 'Резюме (PDF)', href: SITE.cv },
             { label: 'LinkedIn', href: REPO.linkedin },
             { label: 'GitHub', href: REPO.github },
-            { label: 'Команда Aidevix', href: TEAM_URL },
             { label: 'Кто такой менеджер проекта', href: answerPath('what-is-a-project-manager', 'ru') },
           ],
         },
